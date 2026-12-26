@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Town model library · Manchester</title>
+<style>
+  :root { color-scheme:light; --paper:#f6f4eb; --ink:#1e342d; --muted:#58675d; --line:#ccd1bf; --tile:#e3e9d7 }
+  * { box-sizing:border-box }
+  [hidden] { display:none !important }
+  body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.45 system-ui,sans-serif }
+  main, header>div, footer>div { max-width:1240px; margin:auto; padding-inline:clamp(18px,5vw,70px) }
+  header { border-bottom:1px solid var(--line) }
+  header>div, footer>div { min-height:54px; display:flex; align-items:center; justify-content:space-between; gap:12px }
+  header strong { font:700 14px/1.2 ui-monospace,monospace; letter-spacing:.06em }
+  a { color:inherit; text-underline-offset:4px }
+  header a, footer { color:var(--muted); font-size:13px }
+  h1,h2,h3,p,figure { margin:0 }
+  .intro { padding-block:clamp(26px,5vw,58px) 24px; display:flex; flex-wrap:wrap; gap:12px; align-items:baseline; justify-content:space-between }
+  h1 { font:normal clamp(38px,6vw,76px)/1 Georgia,serif; letter-spacing:-.055em }
+  #scale, .metadata, .kind, nav, .bridge-note { font:12px/1.45 ui-monospace,monospace }
+  #scale,.metadata,.kind { color:var(--muted) }
+  .hero { display:grid; grid-template-columns: minmax(180px,.8fr) 1.35fr; background:#dce6d2; border:1px solid #c9d4c0; overflow:hidden }
+  .hero figcaption { padding:clamp(20px,3vw,42px); align-self:center }
+  .hero h2 { margin:8px 0 14px; max-width:350px; font:normal clamp(28px,4vw,50px)/1.02 Georgia,serif; letter-spacing:-.045em }
+  .hero canvas { display:block; width:100%; height:clamp(200px,21vw,264px); object-fit:contain }
+  canvas { image-rendering:pixelated }
+  nav { display:flex; flex-wrap:wrap; gap:10px 24px; padding:18px 0; border-bottom:1px solid var(--line) }
+  nav a { text-decoration:none }
+  nav a:hover { text-decoration:underline }
+  section { padding-top:32px; scroll-margin-top:12px }
+  section h2 { margin-bottom:14px; font:normal clamp(26px,3vw,36px)/1.1 Georgia,serif; letter-spacing:-.035em }
+  .row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin-bottom:16px }
+  .card { min-width:0 }
+  .card canvas { display:block; background:var(--tile); width:100%; height:auto; aspect-ratio:1.5; border:1px solid var(--line) }
+  .card figcaption { padding:10px 0 2px }
+  .card strong { display:block; font-size:15px; font-weight:650 }
+  .metadata { margin-top:3px; font-size:11px }
+  #status { padding:16px 0 }
+  footer { margin-top:40px; border-top:1px solid var(--line) }
+  @media(max-width:760px) { .row { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 10px } }
+  @media(max-width:570px) {
+    .hero { grid-template-columns:1fr } .hero figcaption { padding:18px 18px 0 }
+    .hero h2 { margin:4px 0; font-size:29px } .hero canvas { height:164px }
+    header strong { font-size:12px } nav { gap:8px 14px }
+  }
+</style>
+</head>
+<body id="top">
+<header><div><strong>MANCHESTER / TOWN GAME</strong><a href="./game.html">Back to town ↗</a></div></header>
+<main>
+  <div class="intro"><h1>Town model library</h1><p id="scale">1 map square ≈ 45 m</p></div>
+  <p id="status" role="status">Loading the model library…</p>
+  <div id="exhibit"></div>
+  <nav aria-label="Model groups" hidden></nav>
+  <div id="catalog"></div>
+</main>
+<footer><div><span>Manchester, Tennessee · Kenney CC0 kit art &amp; town landmarks</span><a href="#top">Top ↑</a></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script type="module">
+import {makeModels} from './models.js';
+
+async function loadJSON(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(url + ' returned ' + response.status);
+  return response.json();
+}
+
+async function show() {
+  const T = window.THREE;
+  if (!T) throw new Error('The game’s Three.js r160 script could not be loaded.');
+  const [data, crossings] = await Promise.all([loadJSON('./models.json'), loadJSON('./bridges.json')]);
+  const library = makeModels(T, data);
+  const renderer = new T.WebGLRenderer({antialias:false});
+  renderer.setPixelRatio(1);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = T.PCFShadowMap;
+  const ramp = new T.DataTexture(new Uint8Array([95,150,215,255]),4,1,T.RedFormat);
+  ramp.minFilter = ramp.magFilter = T.NearestFilter;
+  ramp.needsUpdate = true;
+  const paint = new T.MeshToonMaterial({vertexColors:true, gradientMap:ramp});
+  const swatches = new Map();
+  const cube = new T.BoxGeometry();
+  function block(group, x, bottom, z, w, h, d, color) {
+    if (!swatches.has(color)) swatches.set(color, new T.MeshToonMaterial({color, gradientMap:ramp}));
+    const mesh = new T.Mesh(cube, swatches.get(color));
+    mesh.scale.set(w,h,d);
+    mesh.position.set(x,bottom+h/2,z);
+    mesh.castShadow = mesh.receiveShadow = true;
+    group.add(mesh);
+  }
+  function place(group, geometry, x=0, y=0, z=0) {
+    const mesh = new T.Mesh(geometry, paint);
+    mesh.position.set(x,y,z);
+    mesh.castShadow = mesh.receiveShadow = true;
+    group.add(mesh);
+    return mesh;
+  }
+
+  // One WebGL context stamps the catalogue once. The enlarged pixels match the town view.
+  function draw(group, canvas, background, wide) {
+    const scene = new T.Scene();
+    scene.background = new T.Color(background);
+    scene.add(group, new T.HemisphereLight('#fff3da','#7f93a8',1.45));
+    const bounds = new T.Box3().setFromObject(group);
+    const center = bounds.getCenter(new T.Vector3());
+    const radius = bounds.getSize(new T.Vector3()).length();
+    const sun = new T.DirectionalLight('#ffe2ae',2.7);
+    sun.target.position.copy(center);
+    sun.position.set(-46,48,22).normalize().multiplyScalar(3*radius).add(center);
+    sun.castShadow = true;
+    Object.assign(sun.shadow.camera, {left:-radius,right:radius,top:radius,bottom:-radius,near:0.01,far:6*radius});
+    sun.shadow.camera.updateProjectionMatrix();
+    sun.shadow.bias = -0.0007;
+    scene.add(sun, sun.target);
+    const width = wide ? 330 : 152, height = wide ? 132 : 101;
+    const camera = new T.OrthographicCamera(-1,1,1,-1,0.001,8*radius);
+    camera.position.set(1,1.025,1).normalize().multiplyScalar(3*radius).add(center);
+    camera.lookAt(center);
+    camera.updateMatrixWorld();
+    // Fit the visible mesh vertices in camera space, including tall spires and bridge banks.
+    const rect = new T.Box2(), point = new T.Vector3(), matrix = new T.Matrix4();
+    group.updateMatrixWorld();
+    group.traverse(mesh => {
+      if (!mesh.isMesh) return;
+      matrix.multiplyMatrices(camera.matrixWorldInverse,mesh.matrixWorld);
+      const pos = mesh.geometry.attributes.position;
+      for (let i=0;i<pos.count;i++) rect.expandByPoint(point.fromBufferAttribute(pos,i).applyMatrix4(matrix));
+    });
+    const mid = rect.getCenter(new T.Vector2()), size = rect.getSize(new T.Vector2());
+    const half = Math.max(size.y, size.x*height/width)*(wide ? 0.54 : 0.56);
+    Object.assign(camera,{left:mid.x-half*width/height,right:mid.x+half*width/height,top:mid.y+half,bottom:mid.y-half});
+    camera.updateProjectionMatrix();
+    renderer.setSize(width,height,false);
+    renderer.render(scene,camera);
+    canvas.width = width;
+    canvas.height = height;
+    canvas.getContext('2d').drawImage(renderer.domElement,0,0);
+    sun.shadow.dispose();
+  }
+  function tile(geometry) {
+    const group = new T.Group();
+    const size = geometry.boundingBox.getSize(new T.Vector3());
+    const pad = Math.max(size.x,size.z)*0.18;
+    const w = size.x + pad, d = size.z + pad, h = Math.min(w,d)*0.055;
+    block(group,0,-h,0,w,h*0.60,d,'#a48c68');
+    block(group,0,-h*0.40,0,w*1.007,h*0.40,d*1.007,'#94a672');
+    place(group,geometry);
+    return group;
+  }
+  function element(tag, cls, text) {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text) el.textContent = text;
+    return el;
+  }
+
+  // Orient the actual crossing along the display banks, keeping its measured length.
+  const road = crossings.bridges.find(b => b.name === 'North Woodland Street') || crossings.bridges[0];
+  const start = road.points[0], end = road.points[road.points.length-1];
+  const dx = end[0]-start[0], dz = end[1]-start[1], length = Math.hypot(dx,dz);
+  const bridge = library.bridge({...road,width:0.22});
+  bridge.translate(-(end[0]+start[0])/2,0,-(end[1]+start[1])/2).rotateY(Math.atan2(dz,dx));
+  const island = new T.Group(), bank = 0.48, depth = 1.34, land = 0.16;
+  block(island,0,-0.07,0,length+2*bank,0.07,depth,'#837c6a');
+  block(island,0,0,0,length,0.023,depth,'#679ca3');
+  for (const side of [-1,1]) {
+    const x = side*(length+bank)/2;
+    block(island,x,0,0,bank,land-0.023,depth,'#b19d77');
+    block(island,x,land-0.023,0,bank,0.023,depth,'#96a774');
+    block(island,x,land,0,bank,0.004,0.22,'#646767');
+    block(island,x,land+0.004,0,0.16,0.001,0.006,'#e5c77d');
+    for (const [offset,z,i] of [[0.08,-0.40,1],[-0.10,0.39,0]]) {
+      place(island,library.get('tree',i),x+side*offset,land,z*side);
+    }
+  }
+  for (const [x,z,w] of [[-.43,-.42,.24],[-.32,.38,.20],[.53,.43,.22],[.43,-.29,.12]]) {
+    block(island,x,0.023,z,w,0.001,0.012,'#a2c9c2');
+  }
+  place(island,bridge);
+  const hero = element('figure','hero'), caption = element('figcaption');
+  caption.append(element('p','kind','River crossing'),element('h2','',road.name),
+    element('p','bridge-note',Math.round(length*45)+' m span · deck, guardrails and piers'));
+  const overview = element('canvas');
+  overview.setAttribute('aria-label',road.name+' bridge over water');
+  hero.append(caption,overview);
+  document.querySelector('#exhibit').append(hero);
+  draw(island,overview,'#dce6d2',true);
+
+  const sections = [
+    ['Housing',[['house'],['mobile','apartments']]],
+    ['Commerce',[['shop'],['food','office','hotel']]],
+    ['Industry and services',[['industry'],['public','other','shed']]],
+    ['Landmarks',[['courthouse','city-hall','school','fire-station'],['hospital','church','water-tower']]],
+    ['Trees',[['tree']]]
+  ];
+  const nav = document.querySelector('nav');
+  nav.hidden = false;
+  for (const [heading,rows] of sections) {
+    const section = element('section');
+    section.id = heading.toLowerCase().replaceAll(' ','-');
+    section.append(element('h2','',heading));
+    const link = element('a','',heading);
+    link.href = '#'+section.id;
+    nav.append(link);
+    for (const kinds of rows) {
+      const row = element('div','row');
+      for (const kind of kinds) for (const geometry of library.list(kind)) {
+        const card = element('figure','card'), canvas = element('canvas'), label = element('figcaption');
+        const size = geometry.boundingBox.getSize(new T.Vector3());
+        const footprint = [size.x,size.z].map(v => Math.round(45*v)).join(' × ')+' m';
+        canvas.setAttribute('aria-label',geometry.name+' isometric view');
+        label.append(element('strong','',geometry.name),element('p','metadata',kind+' · '+footprint));
+        card.append(canvas,label);
+        row.append(card);
+        draw(tile(geometry),canvas,'#e3e9d7',false);
+      }
+      section.append(row);
+    }
+    document.querySelector('#catalog').append(section);
+  }
+  renderer.dispose();
+  document.querySelector('#status').hidden = true;
+}
+show().catch(err => { document.querySelector('#status').textContent = 'Preview unavailable. '+err.message; });
+</script>
+</body>
+</html>

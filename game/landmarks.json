@@ -1,0 +1,279 @@
+{
+"note": "Public places only. OpenStreetMap (ODbL), USGS, city and county directories.",
+"town": [
+{
+"name": "Old Stone Fort",
+"kind": "park",
+"x": 17.4,
+"z": 60.5,
+"rank": 1
+},
+{
+"name": "Rotary Park",
+"kind": "park",
+"x": 58.8,
+"z": 54.2,
+"rank": 2
+},
+{
+"name": "Soccer Complex",
+"kind": "park",
+"x": 78.8,
+"z": 63.3,
+"rank": 2
+},
+{
+"name": "Dave King Park",
+"kind": "park",
+"x": 73.3,
+"z": 56.0,
+"rank": 2
+},
+{
+"name": "Hospital",
+"kind": "health",
+"x": 81.4,
+"z": 27.8,
+"rank": 2
+},
+{
+"name": "Fred Deadman Park",
+"kind": "park",
+"x": 65.9,
+"z": 54.5,
+"rank": 2
+},
+{
+"name": "Courthouse square",
+"kind": "court",
+"x": 60.5,
+"z": 62.2,
+"rank": 1
+},
+{
+"name": "City Hall",
+"kind": "city",
+"x": 58.8,
+"z": 60.5,
+"rank": 1
+},
+{
+"name": "County Commission",
+"kind": "county",
+"x": 58.9,
+"z": 117.0,
+"rank": 1
+},
+{
+"name": "Library",
+"kind": "both",
+"x": 83.0,
+"z": 85.2,
+"rank": 2
+},
+{
+"name": "City Schools office",
+"kind": "city",
+"x": 72.4,
+"z": 96.2,
+"rank": 3
+},
+{
+"name": "County Schools office",
+"kind": "county",
+"x": 58.4,
+"z": 118.0,
+"rank": 3
+},
+{
+"name": "Ambulance",
+"kind": "county",
+"x": 64.8,
+"z": 100.4,
+"rank": 3
+},
+{
+"name": "City streets",
+"kind": "city",
+"x": 48.8,
+"z": 105.4,
+"rank": 3
+},
+{
+"name": "Water and sewer",
+"kind": "city",
+"x": 43.2,
+"z": 60.0,
+"rank": 3
+},
+{
+"name": "Fire station 2",
+"kind": "station",
+"x": 57.3,
+"z": 47.4,
+"rank": 2
+},
+{
+"name": "Fire station",
+"kind": "station",
+"x": 94.5,
+"z": 97.7,
+"rank": 2
+},
+{
+"name": "Police",
+"kind": "station",
+"x": 59.1,
+"z": 60.5,
+"rank": 2
+},
+{
+"name": "Westwood Middle",
+"kind": "school",
+"x": 45.0,
+"z": 88.9,
+"rank": 2
+},
+{
+"name": "Westwood Elementary",
+"kind": "school",
+"x": 48.0,
+"z": 90.8,
+"rank": 2
+},
+{
+"name": "College Street Elementary",
+"kind": "school",
+"x": 75.6,
+"z": 72.0,
+"rank": 2
+},
+{
+"name": "Raider Academy",
+"kind": "school",
+"x": 84.9,
+"z": 50.3,
+"rank": 2
+}
+],
+"roads": [
+{
+"name": "I-24",
+"x": 81.7,
+"z": 33.7,
+"rank": 1
+},
+{
+"name": "Hillsboro Boulevard",
+"x": 75.6,
+"z": 79.1,
+"rank": 1
+},
+{
+"name": "Murfreesboro Highway",
+"x": 45,
+"z": 42,
+"rank": 2
+},
+{
+"name": "McMinnville Highway",
+"x": 92.7,
+"z": 41.3,
+"rank": 2
+},
+{
+"name": "Woodbury Highway",
+"x": 63.4,
+"z": 30.4,
+"rank": 2
+},
+{
+"name": "McArthur Street",
+"x": 66.6,
+"z": 99.3,
+"rank": 2
+}
+],
+"water": [
+{
+"name": "Little Duck River",
+"x": 70,
+"z": 52,
+"rank": 1
+},
+{
+"name": "Duck River",
+"x": 18.8,
+"z": 61,
+"rank": 1
+}
+],
+"county": [
+{
+"name": "Manchester",
+"x": 48.6,
+"z": 69.2,
+"rank": 1
+},
+{
+"name": "Tullahoma",
+"x": 18.4,
+"z": 106.0,
+"rank": 1
+},
+{
+"name": "Asbury",
+"x": 76.5,
+"z": 74.8,
+"rank": 2
+},
+{
+"name": "Beechgrove",
+"x": 10.7,
+"z": 24.6,
+"rank": 2
+},
+{
+"name": "Belmont",
+"x": 42.5,
+"z": 87.8,
+"rank": 2
+},
+{
+"name": "Fredonia",
+"x": 44.1,
+"z": 51.3,
+"rank": 2
+},
+{
+"name": "Hillsboro",
+"x": 78.2,
+"z": 90.5,
+"rank": 2
+},
+{
+"name": "New Union",
+"x": 50.5,
+"z": 53.6,
+"rank": 2
+},
+{
+"name": "Noah",
+"x": 22.8,
+"z": 40.6,
+"rank": 2
+},
+{
+"name": "Pocahontas",
+"x": 59.4,
+"z": 21.5,
+"rank": 2
+},
+{
+"name": "Summitville",
+"x": 72.6,
+"z": 45.4,
+"rank": 2
+}
+]
+}

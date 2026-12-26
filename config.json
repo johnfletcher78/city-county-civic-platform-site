@@ -1,0 +1,9 @@
+{
+ "site_name": "Manchester Now",
+ "base_url": "",
+ "mail_on": false,
+ "ad_price": {
+  "week": null,
+  "four_weeks": null
+ }
+}

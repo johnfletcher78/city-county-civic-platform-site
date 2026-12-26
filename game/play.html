@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Run the town for 20 years: Manchester Now</title>
+<meta name="description" content="You run the city and the county. Set the taxes, decide what gets built, and live with the results. A game, not a forecast.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../look.css">
+<link rel="stylesheet" href="../pages.css">
+<script src="../look.js"></script>
+<style>
+.play-h1{margin:36px 0 10px;max-width:20ch}
+.play-lead{margin:0 0 20px}
+.play-sec{padding:24px 0 0}
+.map-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;margin-bottom:10px}
+.map-bar .seg button{min-height:44px;border-right:1px solid var(--line)}
+.map-bar .seg button:last-child{border-right:0}
+.map-zoom{display:inline-flex;gap:8px}
+.map-stage{position:relative;width:100%;height:460px;overflow:hidden;border:1px solid var(--line);border-radius:var(--r);background:#9fc3cf}
+#town{display:block;touch-action:pan-y;image-rendering:pixelated;cursor:grab;user-select:none}
+#town:active{cursor:grabbing}
+.map-places{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.place-lbl{position:absolute;transform:translate(-50%,-50%);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:2px 6px;font-size:13px;font-weight:600;line-height:1.2;white-space:nowrap}
+.place-lbl.major{font-size:14px;font-weight:700;border-color:var(--ink)}
+#viewnote{margin:10px 0 0}
+.picked-box{margin:10px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--tile);font-size:15px}
+.picked-box a{font-weight:600}
+.now-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.now-yr{font-size:clamp(32px,4.5vw,48px);font-weight:700;letter-spacing:-.04em;line-height:1.05;font-variant-numeric:tabular-nums;margin:0}
+.now-step{font-size:15px;color:var(--soft);font-variant-numeric:tabular-nums}
+.fact-group{margin-top:16px}
+.fact-group:first-of-type{margin-top:0}
+.fact-group h3{font-size:17px;margin:0 0 10px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 20px}
+.fact-card{border-top:2px solid var(--ink);padding-top:8px}
+.fact-lbl{display:block;font-size:14px;color:var(--soft);line-height:1.3}
+.fact-val{display:block;font-size:clamp(20px,2.2vw,26px);font-weight:700;letter-spacing:-.02em;line-height:1.2;margin-top:3px;font-variant-numeric:tabular-nums}
+.fact-note{margin:12px 0 0;font-size:14px;color:var(--soft)}
+.link-line{margin:10px 0 0;font-size:15px;color:var(--ink)}
+.prob{color:var(--red)}
+.warn-box{margin:16px 0 0;padding:12px 14px;border:1px solid var(--red);border-radius:var(--r);color:var(--red);font-weight:600;font-size:15px}
+.warn-box p{margin:0}
+.warn-box p+p{margin-top:8px}
+.do-list{border-top:1px solid var(--line);margin-top:12px}
+.do-row{display:flex;flex-wrap:wrap;align-items:end;gap:10px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.do-row label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.do-row input,.do-row select{min-height:44px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);padding:0 10px;font-size:16px}
+.do-row input:focus,.do-row select:focus{border-color:var(--ink)}
+.do-acres{width:100px}
+.do-rate{width:110px}
+.do-tour{width:150px}
+.do-where{min-width:160px;max-width:100%}
+.do-use{min-width:190px;max-width:100%}
+.btn{display:inline-grid;place-items:center;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:var(--r);background:var(--ink);color:var(--bg);font-weight:600;font-size:15px}
+.btn:hover{background:var(--hov);border-color:var(--hov);color:#fff}
+.btn-quiet{display:inline-grid;place-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--ink);font-weight:600;font-size:15px}
+.btn-quiet:hover{border-color:var(--ink);color:var(--hov)}
+.build-item{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.build-cost{font-size:14px;color:var(--soft)}
+.msg{margin:12px 0 0;font-size:15px;font-weight:600;color:var(--ink);padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--tile)}
+.plan-list{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--line)}
+.plan-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.plan-list .btn-quiet{white-space:nowrap;flex-shrink:0}
+.turn-bar{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.turn-bar .btn{min-width:140px}
+.chart-wrap{margin-top:10px;border:1px solid var(--line);border-radius:var(--r);padding:12px 12px 8px;background:var(--bg)}
+.chart-svg{display:block;max-width:100%;height:auto}
+.chart-svg text{font-family:"Public Sans","Helvetica Neue",sans-serif;font-size:14px;fill:var(--soft);font-variant-numeric:tabular-nums}
+.chart-svg .chart-val{fill:var(--ink);font-weight:600}
+.chart-svg .chart-val-co{fill:var(--soft);font-weight:600}
+.chart-zero{stroke:var(--soft);stroke-width:1.5;stroke-dasharray:4 4}
+.chart-line{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.chart-line-co{fill:none;stroke:var(--soft);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.chart-now{fill:var(--y);stroke:var(--ink);stroke-width:2}
+.chart-now-co{fill:var(--bg);stroke:var(--soft);stroke-width:2}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;font-size:15px}
+.case-wrap{margin-top:10px}
+.case-wrap .seg{max-width:100%}
+.case-wrap .seg button{min-height:44px;border-right:1px solid var(--line)}
+.case-wrap .seg button:last-child{border-right:0}
+.boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin:16px 0 28px}
+.board-card{border-top:2px solid var(--ink);padding-top:10px}
+.board-name{font-weight:700;font-size:16px}
+.board-val{font-size:22px;font-weight:700;margin:4px 0;font-variant-numeric:tabular-nums}
+.board-status{font-size:14px;color:var(--soft);margin:0}
+.tbl-wrap{overflow-x:auto;max-width:100%;margin:14px 0 12px}
+.cmp-tbl th,.cmp-tbl td{font-size:15px;padding:10px 12px 10px 0}
+.cmp-tbl td{white-space:nowrap}
+.cmp-tbl th.r,.cmp-tbl td.r{padding-left:12px;padding-right:0}
+#why3{margin:0 0 22px}
+.guesses-box{margin-top:10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0}
+.guesses-box summary{cursor:pointer;font-weight:600;font-size:16px;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none}
+.guesses-box summary::-webkit-details-marker{display:none}
+.guesses-box summary::after{content:"+";font-size:20px;line-height:1;font-weight:600;color:var(--soft)}
+.guesses-box[open] summary::after{content:"-"}
+.guesses-box summary:hover{color:var(--hov)}
+.guesses{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--line);max-width:72ch}
+.guesses li{padding:10px 0;border-bottom:1px solid var(--line)}
+.guesses li:last-child{border-bottom:0}
+.guesses b{display:block;font-weight:600;font-size:15px}
+.guesses span{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+@media(max-width:860px){
+  .play-h1{margin:20px 0 8px;font-size:clamp(26px,7vw,34px)}
+  .play-lead{font-size:16px;margin:0 0 14px}
+  .play-sec{padding:18px 0 0}
+  .map-stage{height:340px}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+  .fact-lbl{font-size:13px}
+  .fact-val{font-size:19px}
+  .boards{grid-template-columns:1fr}
+  .case-wrap .seg{display:grid;grid-template-columns:1fr;width:100%}
+  .case-wrap .seg button{border-right:0;border-bottom:1px solid var(--line);text-align:left;padding:0 12px}
+  .case-wrap .seg button:last-child{border-bottom:0}
+  .do-where,.do-use{min-width:0;width:100%}
+  .cmp-tbl th,.cmp-tbl td{font-size:14px;padding:8px 8px 8px 0}
+  .cmp-tbl th.r,.cmp-tbl td.r{padding-left:10px;padding-right:0}
+  .cmp-tbl th.r{white-space:normal}
+}
+</style>
+</head>
+<body data-page="Map">
+<nav class="nav" aria-label="Main">
+  <a href="../index.html">Manchester Now</a>
+  <div id="mn">
+    <a href="../index.html">What's happening</a>
+    <a href="../place.html#city">City</a>
+    <a href="../place.html#county">County</a>
+    <a href="../place.html#schools">Schools</a>
+    <a href="../explore.html#involved">Map</a>
+    <a href="../money.html">Your money</a>
+    <a href="../explore.html#documents">Find a document</a>
+    <a href="../ask.html">Ask a question</a>
+  </div>
+  <button id="mb" aria-expanded="false" aria-controls="mn">Menu</button>
+</nav>
+<main class="w">
+  <h1 class="play-h1">Run the town for 20 years</h1>
+  <p class="big play-lead">You run the city and the county. Set the taxes, decide what gets built, and live with the results. A game, not a forecast.</p>
+
+  <section class="play-sec" id="view" aria-label="Map of Manchester and Coffee County">
+    <div class="map-bar" id="map-bar">
+      <div class="seg" role="group" aria-label="Map view">
+        <button type="button" id="v-town" aria-pressed="true">Manchester</button>
+        <button type="button" id="v-county" aria-pressed="false">All of Coffee County</button>
+      </div>
+      <div class="map-zoom">
+        <button type="button" id="near" class="btn-quiet">Closer</button>
+        <button type="button" id="far" class="btn-quiet">Farther</button>
+      </div>
+    </div>
+    <div class="map-stage" id="map-stage">
+      <canvas id="town" role="img" aria-label="Manchester in 2027"></canvas>
+      <div id="places" class="map-places" aria-hidden="true" hidden></div>
+    </div>
+    <p id="no3d" class="m" hidden>The 3D map can't run on this device. The game works the same without it.</p>
+    <p id="viewnote" class="m">The real map. Gold and green fields are land the county taxes as farm land. They don't follow property lines. In Manchester one small square is half an acre; in the county view it is 33 acres.</p>
+    <p id="picked" class="picked-box" role="status">Tap a field to choose where the next choice goes.</p>
+  </section>
+
+  <section class="play-sec" id="now" aria-label="Current year"></section>
+
+  <section class="play-sec" aria-labelledby="h-chart">
+    <h2 id="h-chart">City and county savings by year</h2>
+    <div id="chart" class="chart-wrap"></div>
+  </section>
+
+  <div class="warn-box" id="broke" role="status" hidden></div>
+
+  <div id="turn-area">
+    <section class="play-sec" id="do" aria-labelledby="h-do">
+      <h2 id="h-do">What do you want to do this year?</h2>
+      <div class="do-list">
+        <div class="do-row">
+          <label for="where">Where
+            <select id="where" class="do-where">
+              <option value="in">In the city</option>
+              <option value="out">Outside the city</option>
+            </select>
+          </label>
+          <label for="use">Build on farm land
+            <select id="use" class="do-use"></select>
+          </label>
+          <label for="acres">Acres
+            <input id="acres" class="do-acres" type="number" min="10" max="500" step="1" value="100">
+          </label>
+          <button type="button" id="zone" class="btn">Allow it</button>
+        </div>
+
+        <div class="do-row">
+          <label for="rate">City tax rate (per $100)
+            <input id="rate" class="do-rate" type="number" step="0.01">
+          </label>
+          <button type="button" id="setrate" class="btn">Set it</button>
+          <label for="crate">County tax rate (per $100)
+            <input id="crate" class="do-rate" type="number" step="0.01">
+          </label>
+          <button type="button" id="setcrate" class="btn">Set it</button>
+        </div>
+
+        <div class="do-row">
+          <div class="build-item">
+            <button type="button" id="school" class="btn">Build a school</button>
+            <span class="build-cost" id="school-cost"></span>
+          </div>
+          <div class="build-item">
+            <button type="button" id="station" class="btn">Build a station</button>
+            <span class="build-cost" id="station-cost"></span>
+          </div>
+          <div class="build-item">
+            <button type="button" id="cschool" class="btn">Build a county school</button>
+            <span class="build-cost" id="cschool-cost"></span>
+          </div>
+        </div>
+
+        <div class="do-row">
+          <label for="tour">Spend on visitors ($ a year)
+            <input id="tour" class="do-tour" type="number" min="0" step="50000" value="0">
+          </label>
+          <button type="button" id="settour" class="btn">Spend it</button>
+        </div>
+      </div>
+      <p class="msg" id="msg" role="alert" aria-live="polite" hidden></p>
+    </section>
+
+    <section class="play-sec" aria-labelledby="h-plan">
+      <h3 id="h-plan">Decided this year</h3>
+      <div id="plan"></div>
+      <div class="turn-bar">
+        <button type="button" id="next" class="btn">Next year</button>
+        <button type="button" id="finish" class="btn-quiet">Play to the end</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="play-sec" id="end" aria-labelledby="h-end" hidden></section>
+
+  <section class="play-sec" aria-labelledby="h-case">
+    <h3 id="h-case">How our guesses turn out</h3>
+    <div class="case-wrap">
+      <div class="seg" id="case" role="group" aria-label="How our guesses turn out">
+        <button type="button" data-case="low" aria-pressed="false">Our guesses go badly</button>
+        <button type="button" data-case="mid" aria-pressed="true">In the middle</button>
+        <button type="button" data-case="high" aria-pressed="false">Our guesses go well</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="play-sec" aria-label="Our guesses">
+    <details id="guesses" class="guesses-box">
+      <summary>What we guessed</summary>
+      <ul class="guesses" id="guesses-list"></ul>
+    </details>
+  </section>
+
+  <footer class="foot">
+    <span>Not a government site. Our owner also owns Common John Brewing Co. See a mistake? Every guess is listed under What we guessed.</span>
+    <span><a href="../signup.html">Weekly email</a> &nbsp; <a href="../advertise.html">Advertise</a> &nbsp; <a href="#" id="sw">See it dark</a></span>
+  </footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script type="module" src="play.js"></script>
+</body>
+</html>

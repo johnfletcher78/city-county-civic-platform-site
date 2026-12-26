@@ -1,0 +1,22 @@
+/* The one look for every page. Approved by Bull 2026-12-25: rules in docs/ideas.md.
+   Yellow (--y) means one thing: the place being talked about. Red only for problems. */
+:root{color-scheme:light;--bg:#f5f6f3;--ink:#1b211d;--soft:#57605a;--line:rgba(27,33,29,.18);--y:#f2a900;--hov:#8a5a00;--tile:#e9ece6;--bar:#aeb6ac;--red:#b3261e;--wire:#1a56c4;--r:2px;--nav:68px}
+html.dk{color-scheme:dark;--bg:#121110;--ink:#f4efe6;--soft:#b9b0a2;--line:rgba(255,255,255,.16);--y:#f5b335;--hov:#f5b335;--tile:#22201e;--bar:#6b6155;--red:#ff7a66;--wire:#7fb0ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Public Sans","Helvetica Neue",sans-serif}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}a:hover{color:var(--hov)}
+:focus-visible{outline:2px solid var(--y);outline-offset:3px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+::selection{background:var(--y);color:#121110}
+.nav{position:fixed;z-index:6;top:0;left:0;right:0;display:flex;align-items:center;gap:32px;padding:0 40px;min-height:var(--nav);font-size:16px;font-weight:600;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav>a{font-size:20px;font-weight:700;letter-spacing:-.03em;margin-right:auto;white-space:nowrap}
+.nav a,.nav button{text-decoration:none;min-height:44px;display:grid;place-items:center;background:none;border:0;padding:0;font-weight:600;white-space:nowrap}
+.nav>a{font-weight:700}.nav button:hover{color:var(--hov)}.nav div{display:flex;gap:22px;font-size:15px}
+.nav [aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}#mb{display:none}
+.read{display:inline-grid;place-items:center;min-height:52px;padding:0 24px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none;border:0;border-radius:var(--r)}.read:hover{background:var(--y);color:#121110}
+.foot{border-top:1px solid var(--line);padding:24px 0;color:var(--soft);font-size:16px;display:flex;justify-content:space-between;gap:16px 24px;flex-wrap:wrap}
+@media(max-width:1280px){#mb{display:grid}.nav div{display:none}.nav div.on{display:block;position:fixed;inset:var(--nav) 0 auto;background:var(--bg);border-bottom:1px solid var(--line);padding:4px 40px 12px;max-height:calc(100dvh - var(--nav));overflow:auto}.nav div a{place-items:center start;min-height:50px;border-top:1px solid var(--line)}}
+@media(max-width:860px){:root{--nav:56px}.nav{padding:0 20px;gap:18px}.nav div.on{padding:4px 20px 12px}}
+/* where you are, and the way back up */
+.crumb{margin:28px 0 0;font-size:16px;color:var(--soft)}.crumb a{color:var(--ink);font-weight:600;display:inline-grid;min-height:44px;align-items:center}.crumb a:hover{color:var(--hov)}.crumb i{font-style:normal;margin:0 9px}.crumb+h1{margin-top:14px}#pane .crumb{margin:-12px 0 -2px}@media(max-width:860px){#pane .crumb+h2+.lead{display:none}}
+@media print{.nav{display:none}}

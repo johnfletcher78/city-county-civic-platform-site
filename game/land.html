@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What should this land be?: Manchester Now</title>
+<meta name="description" content="Pick a use for land in Manchester. See what it brings in, what it costs, and what you give up. A game, not a forecast.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../look.css">
+<link rel="stylesheet" href="../pages.css">
+<script src="../look.js"></script>
+<style>
+.ctl-land{display:grid;gap:18px;margin:28px 0 22px}
+.acres-ctl{display:grid;gap:8px;max-width:360px}
+.acres-ctl label{font-size:15px;font-weight:600;display:flex;justify-content:space-between;gap:12px}
+.acres-ctl output{font-variant-numeric:tabular-nums;font-weight:700}
+.acres-ctl input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;border:0;padding:0;margin:0;cursor:pointer;border-radius:0}
+.acres-ctl input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--line);border-radius:var(--r)}
+.acres-ctl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:28px;margin-top:-12px;background:var(--ink);border:0;border-radius:var(--r)}
+.acres-ctl input[type=range]::-moz-range-track{height:4px;background:var(--line);border-radius:var(--r)}
+.acres-ctl input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--ink);border:0;border-radius:var(--r)}
+.seg{max-width:100%;justify-self:start}
+.seg button{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tell{font-size:19px;line-height:1.5;margin-top:0}
+.giveup{margin-top:14px;max-width:68ch}
+.giveup p{margin:0}
+.giveup p.m{margin-top:4px;font-size:14px}
+.cmp{border-top:1px solid var(--line)}
+.cmp-row{display:grid;grid-template-columns:200px minmax(0,1fr) 260px;gap:6px 20px;align-items:center;width:100%;min-height:48px;padding:12px 0;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;border-radius:0}
+.cmp-row:hover .cmp-name{color:var(--hov)}
+.cmp-row[aria-pressed=true] .cmp-name{font-weight:700}
+.cmp-name{font-weight:600;line-height:1.3}
+.cmp-track{position:relative;height:18px;background:var(--tile);border-radius:var(--r)}
+.cmp-zero{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--soft)}
+.cmp-bar{position:absolute;top:4px;height:10px;min-width:3px;background:var(--ink);border-radius:var(--r)}
+.cmp-row[aria-pressed=true] .cmp-bar{background:var(--y)}
+.cmp-val{text-align:right;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cmp-axis{display:grid;grid-template-columns:200px minmax(0,1fr) 260px;gap:6px 20px;padding:8px 0 0;font-size:13px;color:var(--soft)}
+.cmp-axis-track{position:relative;height:20px}
+.cmp-axis-zero{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.lines-tbl details summary{list-style:none;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;font-weight:500}
+.lines-tbl details summary::-webkit-details-marker{display:none}
+.lines-tbl details summary:hover{color:var(--hov)}
+.lines-tbl details p{margin:6px 0 0;font-size:14px;color:var(--soft);max-width:52ch}
+.lines-tbl tr.grp th{padding-top:20px;color:var(--ink);font-size:15px;border-bottom:1px solid var(--ink)}
+.tag{font-size:14px;color:var(--soft);white-space:nowrap}
+.note-box{margin-top:20px;max-width:68ch}
+.extra{margin-top:26px}
+.extra h3{margin-bottom:8px}
+.extra p{max-width:66ch;margin:0 0 14px}
+.guesses{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);max-width:72ch}
+.guesses li{padding:12px 0;border-bottom:1px solid var(--line)}
+.guesses b{display:block;font-weight:600}
+.guesses span{display:block;color:var(--soft);font-size:15px;margin-top:2px}
+@media(max-width:860px){
+  .seg{display:grid;grid-template-columns:1fr 1fr;width:100%;justify-self:stretch}
+  .seg button{border:0;border-bottom:1px solid var(--line);padding:8px 10px;line-height:1.25}
+  .seg button:nth-child(odd){border-right:1px solid var(--line)}
+  .seg button:last-child{grid-column:1/-1;border-right:0;border-bottom:0}
+  .cmp-row{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}
+  .cmp-track{grid-column:1/-1;order:3}
+  .cmp-val{font-size:14px}
+  .cmp-axis{grid-template-columns:1fr}
+  .cmp-axis .cmp-axis-pad{display:none}
+  .lines-tbl td,.lines-tbl th{font-size:14px;padding:10px 8px 10px 0}
+  .lines-tbl td.r,.lines-tbl th.r{padding-left:8px;white-space:normal}
+  .tag{white-space:normal}
+  .county-tbl td,.county-tbl th{font-size:14px;padding:9px 8px 9px 0}
+  .county-tbl th.r{white-space:normal;padding-left:8px}
+}
+</style>
+</head>
+<body data-page="Map">
+<nav class="nav" aria-label="Main">
+  <a href="../index.html">Manchester Now</a>
+  <div id="mn">
+    <a href="../index.html">What's happening</a>
+    <a href="../place.html#city">City</a>
+    <a href="../place.html#county">County</a>
+    <a href="../place.html#schools">Schools</a>
+    <a href="../explore.html#involved">Map</a>
+    <a href="../money.html">Your money</a>
+    <a href="../explore.html#documents">Find a document</a>
+    <a href="../ask.html">Ask a question</a>
+  </div>
+  <button id="mb" aria-expanded="false" aria-controls="mn">Menu</button>
+</nav>
+<main class="w">
+  <h1>What should this land be?</h1>
+  <p class="big">Pick a use. See what it brings in, what it costs, and what you give up. A game, not a forecast.</p>
+
+  <section aria-label="Controls and result">
+    <div class="ctl ctl-land">
+      <div class="acres-ctl">
+        <label for="acres"><span>Size of the land</span><output id="acres-out" for="acres">100 acres</output></label>
+        <input id="acres" type="range" min="10" max="500" step="10" value="100">
+      </div>
+      <div class="seg" id="uses" role="group" aria-label="Pick a use"></div>
+    </div>
+    <div class="tell" id="answer" aria-live="polite"></div>
+    <div class="giveup" id="giveup"></div>
+    <p class="note-box" id="spare" hidden></p>
+    <div class="extra" id="farm-extra" hidden></div>
+    <div class="extra" id="industry-extra" hidden></div>
+  </section>
+
+  <section aria-labelledby="h-bars">
+    <h2 id="h-bars">All seven side by side</h2>
+    <p class="lead">Yearly city balance on the same scale, from the low end to the high end. Tap any row to switch.</p>
+    <div class="cmp" id="bars"></div>
+  </section>
+
+  <section aria-labelledby="h-lines">
+    <h2 id="h-lines">Where the money comes from and goes</h2>
+    <p class="lead">Tap any line to see where the number comes from.</p>
+    <div id="lines"></div>
+  </section>
+
+  <section aria-labelledby="h-unknown">
+    <h2 id="h-unknown">What we don't know yet</h2>
+    <p class="lead">Every number below is our guess until the city can share the real figure.</p>
+    <ul class="guesses" id="unknown"></ul>
+  </section>
+
+  <footer class="foot">
+    <span>Not a government site. Our owner also owns Common John Brewing Co. See a mistake? Tap a line to see where its number comes from.</span>
+    <span><a href="../signup.html">Weekly email</a> &nbsp; <a href="../advertise.html">Advertise</a> &nbsp; <a href="#" id="sw">See it dark</a></span>
+  </footer>
+</main>
+<script type="module" src="land-page.js"></script>
+</body>
+</html>

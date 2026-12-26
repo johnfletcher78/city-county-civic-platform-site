@@ -1,0 +1,297 @@
+{
+ "note": "Coffee County side of the game. Money is today's dollars. A game, not a forecast.",
+ "sources": {
+  "budget": "County budget, July 2026 to June 2027",
+  "pages": "County budget, pages 13 and 14",
+  "people": "Census estimate, July 2025",
+  "students": "State school report, 2023-24",
+  "map": "County parcel map, read 2026-12-25",
+  "law": "State law: half of local sales tax goes to schools, shared by student count",
+  "guess": "Our guess until the county can tell us",
+  "bonds": "County budget, pages 49 and 50"
+ },
+ "people": {
+  "all": {
+   "v": 62419,
+   "s": "people",
+   "real": true
+  },
+  "outside": {
+   "v": 28844,
+   "s": "people",
+   "real": true
+  },
+  "city": {
+   "v": 13776,
+   "s": "people",
+   "real": true
+  }
+ },
+ "income": {
+  "v": 107522143,
+  "s": "budget",
+  "real": true
+ },
+ "spending": {
+  "v": 112399062,
+  "s": "budget",
+  "real": true
+ },
+ "savings": {
+  "v": 62145688,
+  "s": "budget",
+  "real": true
+ },
+ "gapRepeats": {
+  "low": 0,
+  "high": 1,
+  "good": "low",
+  "s": "guess",
+  "real": false,
+  "label": "The county's gap this year",
+  "why": "The county plans to spend $4.9 million more than it takes in this year. Some of that is for one-time things. We don't know how much comes back every year."
+ },
+ "taxable": {
+  "v": 2509510088,
+  "s": "pages",
+  "real": true
+ },
+ "collected": 0.97,
+ "rate": {
+  "uniform": {
+   "v": 1.4389,
+   "s": "pages",
+   "real": true
+  },
+  "inCity": {
+   "v": 1.4749,
+   "s": "pages",
+   "real": true
+  },
+  "outside": {
+   "v": 1.6283,
+   "s": "pages",
+   "real": true
+  },
+  "schools": {
+   "v": 0.82,
+   "s": "pages",
+   "real": true
+  }
+ },
+ "schoolShare": {
+  "county": {
+   "v": 0.472396,
+   "s": "pages",
+   "real": true
+  },
+  "manchester": {
+   "v": 0.194302,
+   "s": "pages",
+   "real": true
+  },
+  "tullahoma": {
+   "v": 0.333302,
+   "s": "pages",
+   "real": true
+  }
+ },
+ "salesTax": {
+  "v": 13437017,
+  "s": "budget",
+  "real": true
+ },
+ "schools": {
+  "spending": {
+   "v": 58419011,
+   "s": "budget",
+   "real": true
+  },
+  "each": {
+   "v": 12531.46,
+   "s": "students",
+   "real": true
+  },
+  "statePart": {
+   "v": 0.6638,
+   "s": "guess",
+   "real": false,
+   "label": "State money for each new student",
+   "why": "State money is about 66 cents of each dollar the county schools take in now. It comes a year after the student does."
+  },
+  "youngOutside": {
+   "v": 2401,
+   "s": "students",
+   "real": true
+  },
+  "high": {
+   "v": 1710,
+   "s": "students",
+   "real": true
+  }
+ },
+ "services": {
+  "all": {
+   "v": 42651825,
+   "s": "budget",
+   "real": true
+  },
+  "trash": {
+   "v": 2546606,
+   "s": "budget",
+   "real": true
+  }
+ },
+ "otherIncomeShare": {
+  "low": 0.2,
+  "high": 0.6,
+  "good": "high",
+  "s": "guess",
+  "real": false,
+  "label": "Other money new people bring",
+  "why": "Fees, car tags and state money that grow when more people live here. Now it comes to about $500 a person."
+ },
+ "otherIncome": {
+  "v": 31002906,
+  "s": "budget",
+  "real": true
+ },
+ "shopInTown": {
+  "low": 0.3,
+  "high": 0.7,
+  "good": "high",
+  "s": "guess",
+  "real": false,
+  "label": "Country families shopping in town",
+  "why": "How much of their shopping people outside the city do in Manchester, next to people who live in it."
+ },
+ "cityCostOutside": {
+  "low": 0,
+  "high": 0.05,
+  "good": "low",
+  "s": "guess",
+  "real": false,
+  "label": "What country families cost the city",
+  "why": "People outside the city use its streets and parks too. A small part of what a city resident costs."
+ },
+ "farmAcres": {
+  "inCity": {
+   "v": 963,
+   "s": "map",
+   "real": true
+  },
+  "outside": {
+   "v": 176013,
+   "s": "map",
+   "real": true
+  }
+ },
+ "homesPerYear": {
+  "v": 450,
+  "s": "guess",
+  "real": false,
+  "label": "Homes built outside the city in a year",
+  "why": "The most the game allows. The most built lately was 455, in 2025."
+ },
+ "outsideUses": {
+  "homes": {
+   "name": "Country homes",
+   "homes": {
+    "v": 0.61,
+    "s": "map",
+    "real": true
+   },
+   "value": {
+    "v": 269603,
+    "s": "map",
+    "real": false,
+    "label": "What an acre of country homes is worth",
+    "why": "From 494 homes built since 2015 outside the cities, raised 42% to match this year's new appraisals."
+   }
+  },
+  "shops": {
+   "name": "Shops outside the city"
+  },
+  "industry": {
+   "name": "Industry outside the city"
+  },
+  "park": {
+   "name": "County park"
+  }
+ },
+ "school": {
+  "name": "County school",
+  "cost": {
+   "v": 35000000,
+   "s": "guess",
+   "real": false,
+   "label": "Cost of a new county school",
+   "why": "What it costs to build one."
+  },
+  "running": {
+   "v": 1500000,
+   "s": "guess",
+   "real": false,
+   "label": "Running a new county school",
+   "why": "What the county pays each year to run the building."
+  },
+  "roomNow": {
+   "v": 4440,
+   "s": "guess",
+   "real": false,
+   "label": "Room in the county schools",
+   "why": "How many students fit now. About 4,111 go today, counting high school students from Manchester."
+  },
+  "adds": 700
+ },
+ "limits": {
+  "rateLow": 0.9,
+  "rateHigh": 3
+ },
+ "stateSchoolMoney": {
+  "v": 35498625,
+  "s": "budget",
+  "real": true
+ },
+ "keepsPace": {
+  "s": "guess",
+  "real": false,
+  "label": "State money and fees",
+  "why": "We count state school money, fees and grants as rising as fast as the county's costs do."
+ },
+ "savingsNote": "All the county's funds added together, July 1, 2026. School money can't be spent on roads or police.",
+ "schoolSavings": {
+  "v": 18779112,
+  "s": "budget",
+  "real": true
+ },
+ "rateNote": "A change here goes to the county, not to schools. The 82 cents for schools stays the same.",
+ "bonds": {
+  "v": [
+   4777606,
+   4772006,
+   4782706,
+   4776656,
+   4593613,
+   4174313,
+   4166488,
+   4164113,
+   4167350,
+   4165300,
+   4158500,
+   2630800,
+   1928188,
+   1437500,
+   1433300,
+   1432600,
+   1435200,
+   1430950,
+   0,
+   0
+  ],
+  "s": "bonds",
+  "real": true,
+  "label": "County bond payments",
+  "why": "What the county still owes on school and jail bonds, year by year. The last payment is in 2044."
+ }
+}

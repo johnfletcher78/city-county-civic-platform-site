@@ -1,0 +1,264 @@
+{
+ "checked": "2026-12-26",
+ "state": [],
+ "federal": [
+  {
+   "title": "FEMA DR-4898: Severe Winter Storm",
+   "blurb": "Coffee County Major Disaster (Winter Storm). Incident 2026-01-22 to 2026-01-27.",
+   "source": "OpenFEMA",
+   "url": "https://www.fema.gov/disaster/4898",
+   "date": "2026-02-06"
+  },
+  {
+   "title": "FEMA EM-3635: Severe Winter Storm",
+   "blurb": "Coffee County Emergency Declaration (Winter Storm). Incident 2026-01-22 to 2026-01-27.",
+   "source": "OpenFEMA",
+   "url": "https://www.fema.gov/disaster/3635",
+   "date": "2026-01-24"
+  },
+  {
+   "title": "FEMA EM-3625: Severe Storms, Straight-Line Winds, Tornadoes, And Flooding",
+   "blurb": "Coffee County Emergency Declaration (Severe Storm). Incident 2025-04-02 to 2025-04-24.",
+   "source": "OpenFEMA",
+   "url": "https://www.fema.gov/disaster/3625",
+   "date": "2025-04-02"
+  },
+  {
+   "title": "FEMA DR-4742: Severe Storms, Straight-Line Winds, And Tornado",
+   "blurb": "Coffee County Major Disaster (Severe Storm). Incident 2023-08-07.",
+   "source": "OpenFEMA",
+   "url": "https://www.fema.gov/disaster/4742",
+   "date": "2023-09-27"
+  },
+  {
+   "title": "Federal grant ($22.6M): First Avenue To Sr-16 (Us-41A, N Jackson Street), In Tullahoma - Widen",
+   "blurb": "Department of Transportation grant to Tennessee Department Of Transportation for Coffee County project.",
+   "source": "USAspending.gov",
+   "url": "https://www.usaspending.gov/award/ASST_NON_693JJ22330000Y001TN0055006_069",
+   "date": "2024-10-01"
+  },
+  {
+   "title": "Federal grant ($7.1M): I-24, From East Of Sr-2 To Near Sr-55-Resurfacing",
+   "blurb": "Department of Transportation grant to Tennessee Department Of Transportation for Coffee County project.",
+   "source": "USAspending.gov",
+   "url": "https://www.usaspending.gov/award/ASST_NON_693JJ22430000Y001TN0242190_069",
+   "date": "2025-01-02"
+  },
+  {
+   "title": "Federal grant ($6.8M): I-24, From Near Cheatum Springs Road To Sr-2 - Resurfacing & Pavement Markings",
+   "blurb": "Department of Transportation grant to Tennessee Department Of Transportation for Coffee County project.",
+   "source": "USAspending.gov",
+   "url": "https://www.usaspending.gov/award/ASST_NON_693JJ22330000Y001TN0242191_069",
+   "date": "2025-01-02"
+  },
+  {
+   "title": "USGS gauge: Duck River Below Manchester, Tn",
+   "blurb": "Live reading: Streamflow 44.3 ft3/s, gage height 0.20 ft.",
+   "source": "USGS Water Services",
+   "url": "https://waterdata.usgs.gov/monitoring-location/03596000/",
+   "date": "2026-12-26"
+  },
+  {
+   "title": "USGS gauge: Bradley Creek Nr Prairie Plains, Tn",
+   "blurb": "Live reading: Streamflow 16.5 ft3/s, gage height 2.05 ft.",
+   "source": "USGS Water Services",
+   "url": "https://waterdata.usgs.gov/monitoring-location/03578500/",
+   "date": "2026-12-26"
+  }
+ ],
+ "utilities": [
+  {
+   "title": "Manchester Water and Sewer wastewater plant (TN0025038)",
+   "blurb": "Violation Identified; 10 of 12 quarters in noncompliance; 11 inspections; 2 formal actions; EPA lists $29,200 in penalties.",
+   "source": "EPA ECHO / Clean Water Act",
+   "url": "https://echo.epa.gov/detailed-facility-report?fid=110009789568",
+   "date": "2026-01-22"
+  },
+  {
+   "title": "Manchester Water Department (TN0000429)",
+   "blurb": "Serves 24,975; 1 violation in 3 yrs; 0 health-based; 3 site visits in 5 yrs.",
+   "source": "EPA ECHO / SDWIS",
+   "url": "https://echo.epa.gov/detailed-facility-report?fid=110012851725",
+   "date": "2025-08-04"
+  },
+  {
+   "title": "Hillsville Utility District (TN0000430)",
+   "blurb": "Serves 11,325; 2 violations in 3 yrs; 0 health-based; 3 site visits in 5 yrs.",
+   "source": "EPA ECHO / SDWIS",
+   "url": "https://echo.epa.gov/detailed-facility-report?fid=110012851752",
+   "date": "2025-08-07"
+  },
+  {
+   "title": "Duck River Utility Commission (TN0000821)",
+   "blurb": "Regional water supplier; 0 violations in 3 yrs; 0 health-based; 3 site visits in 5 yrs.",
+   "source": "EPA ECHO / SDWIS",
+   "url": "https://echo.epa.gov/detailed-facility-report?fid=110000543902",
+   "date": "2026-01-21"
+  },
+  {
+   "title": "Tullahoma Utilities Authority (TN0000715)",
+   "blurb": "Serves 30,958; 1 violation in 3 yrs; 0 health-based; 3 site visits in 5 yrs.",
+   "source": "EPA ECHO / SDWIS",
+   "url": "https://echo.epa.gov/detailed-facility-report?fid=110012847982",
+   "date": "2025-08-06"
+  }
+ ],
+ "news": [
+  {
+   "title": "EPA extends public comment period on Manchester sewer violations",
+   "blurb": "The United States Environmental Protection Agency (EPA) has extended the public comment period concerning its proposed $64,800 civil penalty against the City of Manchester for...",
+   "source": "Thunder Radio 1320",
+   "url": "https://thunder1320.com/epa-extends-public-comment-period-on-manchester-sewer-violations/",
+   "date": "2026-12-20"
+  },
+  {
+   "title": "Tullahoma renames Jefferson Street Park in honor of John Berry",
+   "blurb": "The Tullahoma Board of Mayor and Aldermen voted Monday, Dec. 14, to rename Jefferson Street Park as John Berry Memorial Park, honoring a military veteran...",
+   "source": "Thunder Radio 1320",
+   "url": "https://thunder1320.com/tullahoma-renames-jefferson-street-park-in-honor-of-john-berry/",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "Manchester mayor discloses additional details on EPA, TDEC penalties in Facebook post",
+   "blurb": "Manchester Mayor Joey Hobbs took to Facebook Monday following the publication of a Peterson Media Group report on the city’s ongoing water and sewer regulatory...",
+   "source": "Thunder Radio 1320",
+   "url": "https://thunder1320.com/manchester-mayor-discloses-additional-details-on-epa-tdec-penalties-in-facebook-post/",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "Duck River Watershed Society announces annual spring cleanup in Manchester",
+   "blurb": "The Duck River Watershed Society is seeking volunteers for its fifth annual Spring Clean-up, scheduled for Saturday, Feb. 27, 2027, at the Firelake Boat Launch...",
+   "source": "Thunder Radio 1320",
+   "url": "https://thunder1320.com/duck-river-watershed-society-announces-annual-spring-cleanup-in-manchester/",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "Manchester agrees to $64,800 EPA penalty for violations of Clean Water Act",
+   "blurb": "The City of Manchester has agreed to pay a $64,800 civil penalty to the United States Environmental Protection Agency (EPA) to settle alleged violations of...",
+   "source": "Thunder Radio 1320",
+   "url": "https://thunder1320.com/manchester-agrees-to-64800-epa-penalty-for-violations-of-clean-water-act/",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Tullahoma board to consider Grider Stadium video board, Jefferson Street Park renaming",
+   "blurb": "Tullahoma aldermen will consider an agreement for a video board at Grider Stadium and a proposal to rename Jefferson Street Park when they meet Monday...",
+   "source": "Thunder Radio 1320",
+   "url": "https://thunder1320.com/tullahoma-board-to-consider-grider-stadium-video-board-jefferson-street-park-renaming/",
+   "date": "2026-12-13"
+  },
+  {
+   "title": "REMINDER: Downtown Manchester Christmas Stroll set for Friday evening",
+   "blurb": "The Manchester Area Chamber of Commerce will host its annual Downtown Christmas Stroll Friday, Dec. 11, from 5 to 8 p.m. in downtown Manchester. The...",
+   "source": "Thunder Radio 1320",
+   "url": "https://thunder1320.com/reminder-downtown-manchester-christmas-stroll-set-for-friday-evening/",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "Coffee County committee approves additional compensation for 911 personnel",
+   "blurb": "The Coffee County Budget and Finance Committee has approved a plan to provide additional compensation to employees of the Coffee County 911 Communications Center who...",
+   "source": "Thunder Radio 1320",
+   "url": "https://thunder1320.com/coffee-county-committee-approves-additional-compensation-for-911-personnel/",
+   "date": "2026-12-09"
+  }
+ ],
+ "legal": [
+  {
+   "title": "Manchester’s sewer plant: a proposed $64,800 federal penalty",
+   "blurb": "Federal environmental enforcement action against the city. Open for public comment until 2027-01-20.",
+   "source": "EPA public notice",
+   "url": "https://www.epa.gov/node/301689",
+   "date": "2026-12-26"
+  },
+  {
+   "title": "A person v. Coffee County (docket 4:24-cv-00025)",
+   "blurb": "Federal lawsuit with a written court order on file. A lawsuit is a claim, not a finding.",
+   "source": "U.S. District Court, East Tennessee",
+   "url": "https://www.govinfo.gov/app/details/USCOURTS-tned-4_24-cv-00025",
+   "date": "2026-08-04"
+  },
+  {
+   "title": "A person v. Coffee County Sheriff’s Office (docket 4:25-cv-00060)",
+   "blurb": "Federal lawsuit with a written court order on file. A lawsuit is a claim, not a finding.",
+   "source": "U.S. District Court, East Tennessee",
+   "url": "https://www.govinfo.gov/app/details/USCOURTS-tned-4_25-cv-00060",
+   "date": "2025-10-08"
+  },
+  {
+   "title": "Be the Bush Recovery Ministries v. Coffee County (docket 24-05538)",
+   "blurb": "Federal lawsuit with a written court order on file. A lawsuit is a claim, not a finding.",
+   "source": "U.S. Court of Appeals, 6th Circuit",
+   "url": "https://www.govinfo.gov/app/details/USCOURTS-ca6-24-05538",
+   "date": "2025-10-02"
+  },
+  {
+   "title": "A person v. Coffee County Jail (docket 3:24-cv-01259)",
+   "blurb": "Federal lawsuit with a written court order on file. A lawsuit is a claim, not a finding.",
+   "source": "U.S. District Court, Middle Tennessee",
+   "url": "https://www.govinfo.gov/app/details/USCOURTS-tnmd-3_24-cv-01259",
+   "date": "2025-06-23"
+  },
+  {
+   "title": "Be the Bush Recovery Ministries v. Coffee County (docket 4:22-cv-00016)",
+   "blurb": "Federal lawsuit with a written court order on file. A lawsuit is a claim, not a finding.",
+   "source": "U.S. District Court, East Tennessee",
+   "url": "https://www.govinfo.gov/app/details/USCOURTS-tned-4_22-cv-00016",
+   "date": "2024-05-02"
+  },
+  {
+   "title": "Be the Bush Recovery Ministries v. Coffee County (docket 22-05391)",
+   "blurb": "Federal lawsuit with a written court order on file. A lawsuit is a claim, not a finding.",
+   "source": "U.S. Court of Appeals, 6th Circuit",
+   "url": "https://www.govinfo.gov/app/details/USCOURTS-ca6-22-05391",
+   "date": "2023-01-05"
+  },
+  {
+   "title": "A person v. Coffee County (docket 4:20-cv-00014)",
+   "blurb": "Federal lawsuit with a written court order on file. A lawsuit is a claim, not a finding.",
+   "source": "U.S. District Court, East Tennessee",
+   "url": "https://www.govinfo.gov/app/details/USCOURTS-tned-4_20-cv-00014",
+   "date": "2022-02-11"
+  },
+  {
+   "title": "A person v. Coffee County (docket 4:18-cv-00004)",
+   "blurb": "Federal lawsuit with a written court order on file. A lawsuit is a claim, not a finding.",
+   "source": "U.S. District Court, East Tennessee",
+   "url": "https://www.govinfo.gov/app/details/USCOURTS-tned-4_18-cv-00004",
+   "date": "2021-11-03"
+  },
+  {
+   "title": "A person v. Coffee County (docket 20-05759)",
+   "blurb": "Federal lawsuit with a written court order on file. A lawsuit is a claim, not a finding.",
+   "source": "U.S. Court of Appeals, 6th Circuit",
+   "url": "https://www.govinfo.gov/app/details/USCOURTS-ca6-20-05759",
+   "date": "2021-03-23"
+  },
+  {
+   "title": "A person v. Coffee County (docket 20-05194)",
+   "blurb": "Federal lawsuit with a written court order on file. A lawsuit is a claim, not a finding.",
+   "source": "U.S. Court of Appeals, 6th Circuit",
+   "url": "https://www.govinfo.gov/app/details/USCOURTS-ca6-20-05194",
+   "date": "2020-10-21"
+  },
+  {
+   "title": "A person v. Coffee County (docket 4:18-cv-00025)",
+   "blurb": "Federal lawsuit with a written court order on file. A lawsuit is a claim, not a finding.",
+   "source": "U.S. District Court, East Tennessee",
+   "url": "https://www.govinfo.gov/app/details/USCOURTS-tned-4_18-cv-00025",
+   "date": "2020-06-03"
+  },
+  {
+   "title": "A person v. Coffee County (docket 1:19-cv-00197)",
+   "blurb": "Federal lawsuit with a written court order on file. A lawsuit is a claim, not a finding.",
+   "source": "U.S. District Court, East Tennessee",
+   "url": "https://www.govinfo.gov/app/details/USCOURTS-tned-1_19-cv-00197",
+   "date": "2019-08-12"
+  }
+ ],
+ "tried": {
+  "legal": "Tried the federal court records feed (govinfo.gov). CourtListener needs an account.",
+  "state": "Tried TDEC DataViewer, TDEC Newsroom, TN Comptroller audits, and TN Data Portal (blocked or no open feed).",
+  "federal": "Tried OpenFEMA disaster declarations, USAspending.gov grants, and USGS stream gauges.",
+  "utilities": "Tried EPA ECHO Safe Drinking Water and Clean Water Act APIs.",
+  "news": "Tried Tennessee RSS/Atom feeds (Thunder Radio 1320, WPLN, Tennessee Lookout, Chalkbeat TN, WKRN, NewsChannel 5, WSMV, Main Street Media TN, FOX 17, Local 3; Manchester Times and Tullahoma News showed bot challenges)."
+ }
+}

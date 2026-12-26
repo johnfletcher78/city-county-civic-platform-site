@@ -1,0 +1,198 @@
+{
+ "note": "Starting town and yearly rules. A game, not a forecast. Money is today's dollars.",
+ "firstYear": 2027,
+ "years": 20,
+ "sources": {
+  "budget": "City budget, Ordinance 1779, July 2026 to June 2027",
+  "rates": "City Ordinance 1786 and the county 2027 budget",
+  "parcels": "County parcel map, read 2026-12-25",
+  "guess": "Our guess until the city can tell us",
+  "map": "County parcel map, read 2026-12-25: land in the city limit taxed as farm land"
+ },
+ "income": {
+  "localTaxes": {
+   "v": 14638482,
+   "s": "budget",
+   "real": true
+  },
+  "other": {
+   "v": 6394736,
+   "s": "budget",
+   "real": true
+  },
+  "propertyTax": {
+   "v": 5686291,
+   "s": "budget",
+   "real": true
+  },
+  "salesTax": {
+   "v": 7552101,
+   "s": "budget",
+   "real": true
+  }
+ },
+ "spending": {
+  "v": 21030709,
+  "s": "budget",
+  "real": true
+ },
+ "savings": {
+  "v": 17124898,
+  "s": "budget",
+  "real": true
+ },
+ "taxable": {
+  "v": 543656337,
+  "s": "rates",
+  "real": true
+ },
+ "homeValue": {
+  "v": 250000,
+  "s": "guess",
+  "real": false,
+  "why": "The home we use to show the tax bill. New homes here are worth more.",
+  "label": "A typical home"
+ },
+ "farmAcres": {
+  "v": 963,
+  "s": "map",
+  "real": true,
+  "label": "Farm land inside the city"
+ },
+ "buildYears": {
+  "v": 5,
+  "s": "guess",
+  "real": false,
+  "why": "How many years it takes for homes or shops to fill the land you allow.",
+  "label": "Time to build"
+ },
+ "homesPerYear": {
+  "v": 150,
+  "s": "guess",
+  "real": false,
+  "why": "The most the game allows. Lately it has been about 67.",
+  "label": "Homes built in a year"
+ },
+ "costDrift": {
+  "low": 0.003,
+  "high": 0.009,
+  "good": "low",
+  "s": "guess",
+  "real": false,
+  "why": "Each year the city's bills go up a little more than prices at the store do.",
+  "label": "City costs going up"
+ },
+ "salesGrowth": {
+  "low": 0.005,
+  "high": 0.015,
+  "good": "high",
+  "s": "guess",
+  "real": false,
+  "why": "How much more sales tax the city gets each year, even with no new shops.",
+  "label": "Sales tax going up"
+ },
+ "newPersonCostShare": {
+  "low": 0.3,
+  "high": 0.5,
+  "good": "low",
+  "s": "guess",
+  "real": false,
+  "why": "What a new person costs while the schools and stations still have room. New buildings are paid for separately.",
+  "label": "Cost of each new resident"
+ },
+ "tourismBack": {
+  "low": 0.5,
+  "high": 1.5,
+  "good": "high",
+  "s": "guess",
+  "real": false,
+  "why": "For each $1 the city spends to bring in visitors, how much tax comes back. After $500,000 a year, each $1 brings back half as much.",
+  "label": "What visitors bring back"
+ },
+ "loan": {
+  "rate": {
+   "v": 0.04,
+   "s": "guess",
+   "real": false,
+   "why": "The city borrows to build and pays it back over 20 years.",
+   "label": "Interest on a city loan"
+  },
+  "years": 20
+ },
+ "steps": {
+  "school": {
+   "name": "School",
+   "cost": {
+    "v": 25000000,
+    "s": "guess",
+    "real": false,
+    "why": "What it costs to build one.",
+    "label": "Cost of a new school"
+   },
+   "running": {
+    "v": 1500000,
+    "s": "guess",
+    "real": false,
+    "why": "What the city pays each year. The state and county pay more on top.",
+    "label": "Running a new school"
+   },
+   "roomNow": {
+    "v": 15000,
+    "s": "guess",
+    "real": false,
+    "why": "How big the town can get before the schools are full. This counts everyone in town, not just students.",
+    "label": "Room in the schools"
+   },
+   "adds": 4000
+  },
+  "station": {
+   "name": "Fire and police station",
+   "cost": {
+    "v": 5000000,
+    "s": "guess",
+    "real": false,
+    "why": "What it costs to build and equip one fire and police station.",
+    "label": "Cost of a new station"
+   },
+   "running": {
+    "v": 1200000,
+    "s": "guess",
+    "real": false,
+    "why": "What it costs each year to staff.",
+    "label": "Running a new station"
+   },
+   "roomNow": {
+    "v": 15500,
+    "s": "guess",
+    "real": false,
+    "why": "How big the town can get before help starts to take longer.",
+    "label": "Room at today's stations"
+   },
+   "adds": 5000
+  }
+ },
+ "limits": {
+  "rateLow": 0.3,
+  "rateHigh": 3,
+  "tourismMost": 2000000,
+  "waitYears": 2
+ },
+ "otherIncomeShare": {
+  "low": 0.2,
+  "high": 0.6,
+  "good": "high",
+  "s": "guess",
+  "real": false,
+  "label": "Other money new people bring",
+  "why": "Fees, car tags and state money that grow when more people live here. Now it comes to about $464 a person."
+ },
+ "shopRoom": {
+  "low": 0.2,
+  "high": 0.6,
+  "good": "high",
+  "s": "guess",
+  "real": false,
+  "label": "Room for new shops",
+  "why": "How much new shop tax the area can bring in, next to what Manchester collects now. After that, new shops only take sales from other shops."
+ }
+}

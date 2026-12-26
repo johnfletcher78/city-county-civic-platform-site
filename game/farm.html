@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What grows here, and who eats it?: Manchester Now</title>
+<meta name="description" content="Most crop land here grows beans, hay and corn. 8 in 100 farms sell straight to people.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../look.css">
+<link rel="stylesheet" href="../pages.css">
+<script src="../look.js"></script>
+<style>
+  :root {
+    --bar-1: #3b443e;
+    --bar-2: #646e67;
+    --bar-3: #8e9691;
+    --bar-4: #bcc2be;
+  }
+
+  html.dk {
+    --bar-1: #d4cdc2;
+    --bar-2: #a89f92;
+    --bar-3: #7d7468;
+    --bar-4: #524b43;
+  }
+
+  .body-p {
+    max-width: 64ch;
+    margin: 0 0 14px;
+  }
+
+  .next-link {
+    margin: 18px 0 0;
+    font-weight: 600;
+  }
+
+  .land-bar {
+    display: flex;
+    width: 100%;
+    height: 44px;
+    gap: 2px;
+    margin: 14px 0 16px;
+    border-radius: var(--r);
+    overflow: hidden;
+  }
+
+  .land-seg {
+    height: 100%;
+    min-width: 0;
+    border-radius: var(--r);
+    transition: background-color 140ms ease;
+  }
+
+  .land-seg[data-crop="soybeans"] {
+    flex: 23552 0 0%;
+    background: var(--bar-1);
+  }
+
+  .land-seg[data-crop="hay"] {
+    flex: 20384 0 0%;
+    background: var(--bar-2);
+  }
+
+  .land-seg[data-crop="corn"] {
+    flex: 17849 0 0%;
+    background: var(--bar-3);
+  }
+
+  .land-seg[data-crop="wheat"] {
+    flex: 5483 0 0%;
+    background: var(--bar-4);
+  }
+
+  .land-seg.is-picked {
+    background: var(--y);
+  }
+
+  .land-key {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    list-style: none;
+    margin: 0 0 24px;
+    padding: 0;
+  }
+
+  .land-key li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+  .swatch {
+    flex: 0 0 12px;
+    width: 12px;
+    height: 12px;
+    margin-top: 4px;
+    border-radius: var(--r);
+  }
+
+  .swatch[data-crop="soybeans"] { background: var(--bar-1); }
+  .swatch[data-crop="hay"]      { background: var(--bar-2); }
+  .swatch[data-crop="corn"]     { background: var(--bar-3); }
+  .swatch[data-crop="wheat"]    { background: var(--bar-4); }
+  .swatch.is-picked             { background: var(--y); }
+
+  .crop-name {
+    display: block;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .crop-acres {
+    display: block;
+    color: var(--soft);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .totals {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    margin: 0 0 16px;
+  }
+
+  .total-num {
+    display: block;
+    font-size: 26px;
+    line-height: 1.2;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .total-label {
+    display: block;
+    font-size: 15px;
+    color: var(--soft);
+    margin-top: 2px;
+  }
+
+  .crop-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    max-width: 720px;
+    margin: 0 0 18px;
+  }
+
+  .crop-btn {
+    appearance: none;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1.5px solid var(--wire);
+    border-radius: var(--r);
+    background: transparent;
+    color: var(--wire);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .crop-btn[aria-pressed="true"] {
+    background: var(--y);
+    border-color: var(--y);
+    color: #121110;
+  }
+
+  .crop-panel {
+    max-width: 720px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    margin-bottom: 12px;
+  }
+
+  .crop-panel:last-of-type {
+    margin-bottom: 16px;
+  }
+
+  .js-ready .crop-panel {
+    display: none;
+    margin-bottom: 16px;
+  }
+
+  .js-ready .crop-panel.is-active {
+    display: block;
+  }
+
+  .panel-sub {
+    font-size: 15px;
+    color: var(--soft);
+    margin: 0 0 14px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .share-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .share-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 16px;
+    margin-bottom: 5px;
+  }
+
+  .share-pct {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .share-track {
+    width: 100%;
+    height: 10px;
+    background: var(--tile);
+    border-radius: var(--r);
+    overflow: hidden;
+  }
+
+  .share-fill {
+    height: 100%;
+    background: var(--ink);
+    border-radius: var(--r);
+  }
+
+  .empty-note {
+    font-size: 16px;
+    color: var(--soft);
+    margin: 0;
+  }
+
+  .scope-note {
+    max-width: 64ch;
+    font-size: 15px;
+    color: var(--soft);
+    padding-left: 12px;
+    border-left: 2px solid var(--line);
+    margin: 0;
+  }
+
+  @media (max-width: 639px) {
+    .land-bar {
+      height: 36px;
+    }
+
+    .land-key {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 14px;
+    }
+
+    .total-num {
+      font-size: 20px;
+    }
+
+    .crop-buttons {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .crop-panel {
+      padding: 16px;
+    }
+  }
+</style>
+</head>
+<body data-page="Map">
+<nav class="nav" aria-label="Main">
+  <a href="../index.html">Manchester Now</a>
+  <div id="mn">
+    <a href="../index.html">What's happening</a>
+    <a href="../place.html#city">City</a>
+    <a href="../place.html#county">County</a>
+    <a href="../place.html#schools">Schools</a>
+    <a href="../explore.html#involved">Map</a>
+    <a href="../money.html">Your money</a>
+    <a href="../explore.html#documents">Find a document</a>
+    <a href="../ask.html">Ask a question</a>
+  </div>
+  <button id="mb" aria-expanded="false" aria-controls="mn">Menu</button>
+</nav>
+<main class="w">
+  <h1>What grows here, and who eats it?</h1>
+  <p class="big">Most crop land here grows beans, hay and corn. 8 in 100 farms sell straight to people.</p>
+
+  <section aria-labelledby="land-heading">
+    <h2 id="land-heading">The land</h2>
+    <p class="lead">Acres of the four main crops in Coffee County, shown to scale.</p>
+
+    <div class="land-bar" role="img" aria-label="Crop acres to scale: Soybeans 23,552, Hay 20,384, Corn 17,849, Wheat 5,483">
+      <div class="land-seg" data-crop="soybeans"></div>
+      <div class="land-seg" data-crop="hay"></div>
+      <div class="land-seg" data-crop="corn"></div>
+      <div class="land-seg" data-crop="wheat"></div>
+    </div>
+
+    <ul class="land-key">
+      <li>
+        <span class="swatch" data-crop="soybeans" aria-hidden="true"></span>
+        <span><span class="crop-name">Soybeans</span><span class="crop-acres">23,552 acres</span></span>
+      </li>
+      <li>
+        <span class="swatch" data-crop="hay" aria-hidden="true"></span>
+        <span><span class="crop-name">Hay</span><span class="crop-acres">20,384 acres</span></span>
+      </li>
+      <li>
+        <span class="swatch" data-crop="corn" aria-hidden="true"></span>
+        <span><span class="crop-name">Corn</span><span class="crop-acres">17,849 acres</span></span>
+      </li>
+      <li>
+        <span class="swatch" data-crop="wheat" aria-hidden="true"></span>
+        <span><span class="crop-name">Wheat</span><span class="crop-acres">5,483 acres</span></span>
+      </li>
+    </ul>
+
+    <div class="totals" aria-label="Coffee County farm totals">
+      <div class="total-item">
+        <span class="total-num">731</span>
+        <span class="total-label">farms</span>
+      </div>
+      <div class="total-item">
+        <span class="total-num">143,516</span>
+        <span class="total-label">acres of farm land</span>
+      </div>
+      <div class="total-item">
+        <span class="total-num">27,078</span>
+        <span class="total-label">cattle</span>
+      </div>
+    </div>
+
+    <p class="body-p">Cattle bring in about $13 million of the $65 million in farm sales here each year.</p>
+  </section>
+
+  <section aria-labelledby="where-heading">
+    <h2 id="where-heading">Where the crop goes</h2>
+    <p class="lead">Tap a crop to see how it is used.</p>
+
+    <div class="crop-buttons" role="group" aria-label="Pick a crop">
+      <button type="button" class="crop-btn" data-crop="soybeans" aria-pressed="false" aria-controls="panel-soybeans">Soybeans</button>
+      <button type="button" class="crop-btn" data-crop="hay" aria-pressed="false" aria-controls="panel-hay">Hay</button>
+      <button type="button" class="crop-btn" data-crop="corn" aria-pressed="false" aria-controls="panel-corn">Corn</button>
+      <button type="button" class="crop-btn" data-crop="wheat" aria-pressed="false" aria-controls="panel-wheat">Wheat</button>
+    </div>
+
+    <div class="crop-panel" id="panel-soybeans" data-crop="soybeans">
+      <h3>Soybeans</h3>
+      <p class="panel-sub">23,552 acres in Coffee County</p>
+      <ul class="share-list">
+        <li>
+          <div class="share-head">
+            <span>Crushed for feed and oil</span>
+            <span class="share-pct">62%</span>
+          </div>
+          <div class="share-track"><div class="share-fill" style="width: 62%"></div></div>
+        </li>
+        <li>
+          <div class="share-head">
+            <span>Shipped overseas</span>
+            <span class="share-pct">35%</span>
+          </div>
+          <div class="share-track"><div class="share-fill" style="width: 35%"></div></div>
+        </li>
+        <li>
+          <div class="share-head">
+            <span>Seed and other</span>
+            <span class="share-pct">3%</span>
+          </div>
+          <div class="share-track"><div class="share-fill" style="width: 3%"></div></div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="crop-panel" id="panel-corn" data-crop="corn">
+      <h3>Corn</h3>
+      <p class="panel-sub">17,849 acres in Coffee County</p>
+      <ul class="share-list">
+        <li>
+          <div class="share-head">
+            <span>Animal feed</span>
+            <span class="share-pct">37%</span>
+          </div>
+          <div class="share-track"><div class="share-fill" style="width: 37%"></div></div>
+        </li>
+        <li>
+          <div class="share-head">
+            <span>Fuel</span>
+            <span class="share-pct">34%</span>
+          </div>
+          <div class="share-track"><div class="share-fill" style="width: 34%"></div></div>
+        </li>
+        <li>
+          <div class="share-head">
+            <span>Shipped overseas</span>
+            <span class="share-pct">21%</span>
+          </div>
+          <div class="share-track"><div class="share-fill" style="width: 21%"></div></div>
+        </li>
+        <li>
+          <div class="share-head">
+            <span>Food, seed and other</span>
+            <span class="share-pct">8%</span>
+          </div>
+          <div class="share-track"><div class="share-fill" style="width: 8%"></div></div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="crop-panel" id="panel-hay" data-crop="hay">
+      <h3>Hay</h3>
+      <p class="panel-sub">20,384 acres in Coffee County</p>
+      <p class="empty-note">We don't have this one yet.</p>
+    </div>
+
+    <div class="crop-panel" id="panel-wheat" data-crop="wheat">
+      <h3>Wheat</h3>
+      <p class="panel-sub">5,483 acres in Coffee County</p>
+      <p class="empty-note">We don't have this one yet.</p>
+    </div>
+
+    <p class="scope-note">These shares are for the whole country, 2025/26 crop, not for Coffee County's own crop.</p>
+  </section>
+
+  <section aria-labelledby="local-heading">
+    <h2 id="local-heading">Do local farmers feed local people?</h2>
+    <p class="body-p">Some do. 8 in 100 farms here sell straight to people, and vegetables are about 1% of farm sales. How much of what is grown here is eaten here is not recorded anywhere we could find.</p>
+    <p class="next-link"><a href="land.html">What if this land were something else?</a></p>
+  </section>
+
+  <section aria-labelledby="sources-heading">
+    <h2 id="sources-heading">Sources</h2>
+    <p class="m">USDA Census of Agriculture 2022, Coffee County; USDA supply and demand report, December 10, 2026.</p>
+  </section>
+
+  <footer class="foot">
+    <span>Not a government site. Our owner also owns Common John Brewing Co. See a mistake? Sources are at the bottom of the page.</span>
+    <span><a href="../signup.html">Weekly email</a> &nbsp; <a href="../advertise.html">Advertise</a> &nbsp; <a href="#" id="sw">See it dark</a></span>
+  </footer>
+</main>
+
+<script>
+  (function () {
+    document.documentElement.classList.add('js-ready');
+
+    var buttons = document.querySelectorAll('.crop-btn');
+    var panels = document.querySelectorAll('.crop-panel');
+    var segments = document.querySelectorAll('.land-seg');
+    var swatches = document.querySelectorAll('.swatch');
+
+    function pickCrop(crop) {
+      buttons.forEach(function (btn) {
+        var active = btn.getAttribute('data-crop') === crop;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      panels.forEach(function (panel) {
+        var active = panel.getAttribute('data-crop') === crop;
+        panel.classList.toggle('is-active', active);
+      });
+
+      segments.forEach(function (seg) {
+        seg.classList.toggle('is-picked', seg.getAttribute('data-crop') === crop);
+      });
+
+      swatches.forEach(function (sw) {
+        sw.classList.toggle('is-picked', sw.getAttribute('data-crop') === crop);
+      });
+    }
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        pickCrop(btn.getAttribute('data-crop'));
+      });
+    });
+
+    pickCrop('soybeans');
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,356 @@
+{
+ "note": "A game, not a forecast. Money is today's dollars per year.",
+ "sources": {
+  "parcels": "County parcel map joined to the city zoning map, read 2026-12-25; values raised 42% for the 2026 reappraisal",
+  "budget": "City budget, Ordinance 1779",
+  "rates": "City Ordinance 1786 and the county 2027 budget",
+  "sales": "City of Manchester 2025-26 budget, page 3: local sales tax for 2025",
+  "census": "Census Bureau, 2025",
+  "farm": "USDA Census of Agriculture, Coffee County profile, 2022",
+  "wasde": "USDA supply and demand report, December 10, 2026: 2025/26 crop",
+  "cocs": "American Farmland Trust with Tennessee Farm Bureau, three county studies, 2005 numbers",
+  "parks": "National Recreation and Park Association, 2025: typical yearly cost per acre",
+  "pilot": "Industrial Board minutes, September 16, 2026",
+  "guess": "Our guess until the city can tell us"
+ },
+ "town": {
+  "people": {
+   "v": 13776,
+   "s": "census",
+   "real": true
+  },
+  "cityRate": {
+   "v": 1.0707,
+   "s": "rates",
+   "real": true
+  },
+  "countyRateInCity": {
+   "v": 1.4749,
+   "s": "rates",
+   "real": true
+  },
+  "countyRateOutside": {
+   "v": 1.6283,
+   "s": "rates",
+   "real": true
+  },
+  "generalFund": {
+   "v": 21030709,
+   "s": "budget",
+   "real": true
+  },
+  "streets": {
+   "v": 4420136,
+   "s": "budget",
+   "real": true
+  },
+  "localTaxes": {
+   "v": 14638482,
+   "s": "budget",
+   "real": true
+  },
+  "salesTax": {
+   "v": 7309394,
+   "s": "sales",
+   "real": true
+  },
+  "peoplePerHome": {
+   "v": 2.5,
+   "s": "guess",
+   "real": false,
+   "why": "How many people live in a typical home.",
+   "label": "People in a home"
+  },
+  "builtAcres": {
+   "v": 2400,
+   "s": "guess",
+   "real": false,
+   "why": "We split the cost of streets across this many acres.",
+   "label": "Land already built on"
+  },
+  "newPersonCostShare": {
+   "low": 0.3,
+   "high": 1.0,
+   "s": "guess",
+   "real": false,
+   "why": "The first new people cost little, because the schools and stations have room. Once those are full, the city has to build more.",
+   "label": "Cost of each new resident"
+  },
+  "residentSalesShare": {
+   "low": 0.2,
+   "high": 0.6,
+   "s": "guess",
+   "real": false,
+   "why": "How much of the city sales tax residents pay, not visitors.",
+   "label": "Sales tax residents pay"
+  }
+ },
+ "uses": {
+  "farm": {
+   "name": "Farm",
+   "value": {
+    "v": 2533,
+    "s": "parcels",
+    "real": false
+   },
+   "taxed": 0.25,
+   "lotShare": 1,
+   "homes": 0,
+   "farm": true,
+   "notCounted": "Not counted here: food, open land, and what roads and fire calls cost the city on farm land."
+  },
+  "homes": {
+   "name": "Neighborhood",
+   "value": {
+    "v": 1220148,
+    "s": "parcels",
+    "real": false
+   },
+   "taxed": 0.25,
+   "lotShare": 0.75,
+   "homes": {
+    "v": 3.2222222222222223,
+    "s": "parcels",
+    "real": true
+   },
+   "notCounted": "Not counted here: places for people to live, traffic, and what the county and state pay toward schools."
+  },
+  "dense": {
+   "name": "Small-lot neighborhood",
+   "value": {
+    "v": 1439401,
+    "s": "parcels",
+    "real": false
+   },
+   "taxed": 0.25,
+   "lotShare": 0.75,
+   "homes": {
+    "v": 4.8,
+    "s": "parcels",
+    "real": true
+   },
+   "notCounted": "Not counted here: lower-cost places to live, traffic, and what the county and state pay toward schools."
+  },
+  "apartments": {
+   "name": "Apartments",
+   "value": {
+    "v": 1145000,
+    "s": "guess",
+    "real": false,
+    "why": "What an acre of apartments is worth. Based on one large complex here, built in 1980.",
+    "label": "What apartments are worth"
+   },
+   "taxed": 0.4,
+   "lotShare": 0.9,
+   "homes": {
+    "v": 10,
+    "s": "guess",
+    "real": false,
+    "why": "How many apartments fit on an acre. Based on the size of that same complex.",
+    "label": "Apartments on an acre"
+   },
+   "notCounted": "Not counted here: lower-cost places to live, traffic, and what the county and state pay toward schools."
+  },
+  "shops": {
+   "name": "Shops by the interstate",
+   "value": {
+    "v": 630698,
+    "s": "parcels",
+    "real": false
+   },
+   "taxed": 0.4,
+   "lotShare": 0.9,
+   "homes": 0,
+   "salesTaxPerAcre": {
+    "low": 3600,
+    "high": 25600,
+    "s": "guess",
+    "real": false,
+    "why": "New city sales tax from an acre of shops. Some of a new store's sales just move over from stores already here; we count 3 to 8 of every 10 dollars as new.",
+    "label": "Sales tax from new shops"
+   },
+   "notCounted": "Not counted here: jobs, traffic, and what it does to stores already in town."
+  },
+  "industry": {
+   "name": "Industry",
+   "value": {
+    "v": 175010,
+    "s": "parcels",
+    "real": false
+   },
+   "taxed": 0.4,
+   "lotShare": 0.9,
+   "homes": 0,
+   "pilot": true,
+   "notCounted": "Not counted here: jobs, wages spent in town, and tax on equipment. Those are the main reasons towns want industry."
+  },
+  "park": {
+   "name": "Park",
+   "value": {
+    "v": 0,
+    "s": "parcels",
+    "real": true
+   },
+   "taxed": 0,
+   "lotShare": 1,
+   "homes": 0,
+   "upkeepPerAcre": {
+    "low": 1000,
+    "high": 8577,
+    "s": "parks",
+    "real": false,
+    "why": "The high number is what a typical American park costs. The low number is our guess for open land and trails.",
+    "label": "Cost of keeping up a park"
+   },
+   "notCounted": "Not counted here: somewhere to play, walk and meet, and what a park does for homes nearby. Money can't show all of what a park is worth."
+  }
+ },
+ "businessCostShare": {
+  "low": 0.22,
+  "high": 0.32,
+  "s": "cocs",
+  "real": false,
+  "label": "City services for businesses",
+  "why": "From studies of three other Tennessee counties in 2005, not from Manchester."
+ },
+ "servedCost": {
+  "s": "cocs",
+  "rows": [
+   [
+    "Blount",
+    1.23,
+    0.25,
+    0.41
+   ],
+   [
+    "Robertson",
+    1.13,
+    0.22,
+    0.26
+   ],
+   [
+    "Tipton",
+    1.07,
+    0.32,
+    0.57
+   ]
+  ],
+  "cols": [
+   "County",
+   "Homes",
+   "Business and industry",
+   "Farm and forest"
+  ],
+  "why": "Cost of services for each $1 paid in. Old numbers, and the farm groups who ran them have a side."
+ },
+ "rollback": {
+  "marketValue": {
+   "v": 6622.027999999999,
+   "s": "parcels",
+   "real": true
+  },
+  "farmValue": {
+   "v": 2583.832,
+   "s": "parcels",
+   "real": true
+  },
+  "years": 3
+ },
+ "pilotExample": {
+  "s": "pilot",
+  "years": [
+   [
+    10,
+    0.75
+   ],
+   [
+    5,
+    0.25
+   ],
+   [
+    5,
+    0
+   ]
+  ]
+ },
+ "crops": {
+  "soybeans": {
+   "name": "Soybeans",
+   "acres": 23552,
+   "s": "farm",
+   "us": [
+    [
+     "Crushed here for feed and oil",
+     2646
+    ],
+    [
+     "Shipped overseas",
+     1515
+    ],
+    [
+     "Seed and other",
+     132
+    ]
+   ],
+   "total": 4293
+  },
+  "corn": {
+   "name": "Corn",
+   "acres": 17849,
+   "s": "farm",
+   "us": [
+    [
+     "Animal feed",
+     6118
+    ],
+    [
+     "Fuel (ethanol)",
+     5548
+    ],
+    [
+     "Food, seed and other",
+     1356
+    ],
+    [
+     "Shipped overseas",
+     3429
+    ]
+   ],
+   "total": 16451
+  },
+  "hay": {
+   "name": "Hay",
+   "acres": 20384,
+   "s": "farm"
+  },
+  "wheat": {
+   "name": "Wheat",
+   "acres": 5483,
+   "s": "farm"
+  }
+ },
+ "farms": {
+  "s": "farm",
+  "farms": 731,
+  "acres": 143516,
+  "sales": 65437000,
+  "net": 11314000,
+  "sellDirectPct": 8,
+  "vegetableSales": 657000,
+  "cattle": 27078,
+  "cattleSales": 13022000,
+  "notRecorded": "Nobody records how much of what is grown here is eaten here."
+ },
+ "lotShareNote": {
+  "s": "guess",
+  "real": false,
+  "why": "How much of the land ends up as lots. The rest goes to streets, drainage and open space.",
+  "label": "Land that becomes lots"
+ },
+ "valueNote": {
+  "s": "parcels",
+  "real": false,
+  "label": "What land is worth",
+  "why": "County values, all raised 42% to match this year's new appraisals. The real change was different for every property, and for farms most of all."
+ }
+}

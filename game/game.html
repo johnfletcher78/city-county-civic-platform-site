@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>Manchester &amp; Coffee County — Land Game</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --w:#33271d;
+  --w2:#443426;
+  --hi:#6d553d;
+  --lo:#1a120c;
+  --ink:#f4e7c8;
+  --dim:#c9b48e;
+  --go:#f2a900;
+  --bad:#ff8a70;
+  --up:#b6d977;
+}
+*{box-sizing:border-box;margin:0}
+html,body{
+  height:100%;
+  width:100%;
+  overflow:hidden;
+  background:#93a657;
+  color:var(--ink);
+  font:600 15px/1.25 "Public Sans",sans-serif;
+}
+button,a{
+  font:inherit;
+  color:inherit;
+  background:none;
+  border:0;
+  cursor:pointer;
+  text-decoration:none;
+}
+button:focus-visible,a:focus-visible,input:focus-visible,.s:focus-visible{
+  outline:3px solid var(--go);
+  outline-offset:2px;
+}
+canvas{image-rendering:pixelated}
+#stage{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+}
+#town{
+  width:100%;
+  height:100%;
+  display:block;
+  touch-action:none;
+}
+#signs{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:5;
+}
+.p{
+  position:fixed;
+  z-index:10;
+  background:var(--w);
+  border:3px solid var(--lo);
+  box-shadow:inset 3px 3px 0 var(--hi),inset -3px -3px 0 #241a12;
+}
+/* top bar */
+#top{
+  left:0;
+  right:0;
+  top:0;
+  min-height:62px;
+  display:flex;
+  align-items:center;
+  padding:env(safe-area-inset-top) calc(12px + env(safe-area-inset-right)) 0 calc(12px + env(safe-area-inset-left));
+  gap:4px;
+  border-width:0 0 3px;
+}
+#year{
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+  padding-right:10px;
+  flex-shrink:0;
+}
+#year b{font:700 28px/1 "Public Sans",sans-serif}
+#year span{color:var(--dim);font-size:13px;white-space:nowrap}
+.gov{
+  display:flex;
+  align-items:center;
+  gap:0;
+  min-height:50px;
+  height:50px;
+  padding:0 4px 0 0;
+  border:2px solid var(--lo);
+  background:var(--w2);
+  box-shadow:inset 2px 2px 0 var(--hi);
+  margin-right:4px;
+  text-align:left;
+}
+.gov h3{
+  font:700 16px/1.1 "Public Sans",sans-serif;
+  padding:0 11px;
+  height:100%;
+  display:grid;
+  align-content:center;
+  gap:2px;
+}
+.gov h3 small{
+  font:400 13px/1 "Public Sans",sans-serif;
+  color:var(--dim);
+  white-space:nowrap;
+}
+.gov.on h3{background:var(--go);color:#231a08}
+.gov.on h3 small{color:#4d3600}
+.n{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:0 10px;
+  height:38px;
+}
+.gov .n+.n{border-left:2px solid var(--lo)}
+.n b{display:block;font-size:16px;line-height:1.1;white-space:nowrap}
+.n small{display:block;font-size:13px;color:var(--dim);font-weight:400;white-space:nowrap}
+.n i{font-style:normal;color:var(--bad);font-size:13px;font-weight:600;margin-left:4px}
+.n i.up{color:var(--up)}
+.n.warn b,.n.warn small{color:var(--bad)}
+#speed{
+  margin-left:auto;
+  display:flex;
+  align-items:center;
+  gap:4px;
+  flex-shrink:0;
+}
+.k{
+  min-width:44px;
+  min-height:44px;
+  height:44px;
+  padding:0 10px;
+  background:var(--w2);
+  border:2px solid var(--lo);
+  box-shadow:inset 2px 2px 0 var(--hi);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  font:600 14px/1 "Public Sans",sans-serif;
+  white-space:nowrap;
+}
+.k.icon-btn{padding:0;width:44px}
+.k.on{
+  background:var(--go);
+  color:#231a08;
+  box-shadow:inset 2px 2px 0 #ffd35c;
+}
+.k.primary{
+  background:var(--go);
+  color:#231a08;
+  box-shadow:inset 2px 2px 0 #ffd35c;
+  font-weight:700;
+}
+.k:disabled{opacity:.45;cursor:not-allowed}
+.ph{display:none}
+/* message bar */
+#msg{
+  left:calc(12px + env(safe-area-inset-left));
+  top:calc(74px + env(safe-area-inset-top));
+  padding:9px 13px;
+  max-width:360px;
+  font-size:14px;
+  font-weight:400;
+  line-height:1.35;
+}
+#msg b{color:var(--go);font-weight:700}
+#msg .adv{color:var(--ink);background:var(--w2);border:1px solid var(--lo);padding:1px 6px;margin-right:4px;font-weight:700;font-size:13px}
+#msg .warn{color:var(--bad);font-weight:600;display:block;margin-top:4px}
+/* side zoom & north */
+#side{
+  right:calc(12px + env(safe-area-inset-right));
+  top:calc(74px + env(safe-area-inset-top));
+  padding:6px;
+  display:grid;
+  gap:5px;
+  justify-items:center;
+}
+#side .k{width:56px;font:700 24px/1 "Public Sans",sans-serif;padding:0}
+#side #zones{font:700 13px/1 "Public Sans",sans-serif;padding:0 4px}
+#learnbar{
+  left:calc(12px + env(safe-area-inset-left));
+  top:calc(146px + env(safe-area-inset-top));
+  padding:5px;
+  display:flex;
+  gap:5px;
+  z-index:11;
+}
+#learnbar .k{font:700 13px/1 "Public Sans",sans-serif;padding:0 12px}
+#zone-key{
+  right:calc(12px + env(safe-area-inset-right));
+  top:calc(302px + env(safe-area-inset-top));
+  padding:8px 10px;
+  z-index:12;
+  font:600 13px/1.3 "Public Sans",sans-serif;
+}
+#zone-key[hidden]{display:none}
+#zone-key ul{list-style:none;padding:0;display:grid;gap:5px}
+#zone-key li{display:flex;align-items:center;gap:7px;white-space:nowrap}
+#zone-key .sw{width:14px;height:14px;border:1px solid var(--lo);flex-shrink:0}
+#zone-key .ac{margin-left:auto;padding-left:10px;color:var(--dim);font-weight:400}
+#north{
+  width:46px;
+  min-height:46px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:1px;
+  border-top:2px solid var(--lo);
+  padding-top:4px;
+  color:var(--ink);
+  font-size:13px;
+  font-weight:700;
+  line-height:1;
+  user-select:none;
+}
+#north svg{width:22px;height:22px;display:block}
+/* minimap */
+#mini{
+  right:calc(12px + env(safe-area-inset-right));
+  bottom:calc(12px + env(safe-area-inset-bottom));
+  padding:8px;
+  cursor:pointer;
+}
+#mini canvas{display:block;width:176px;height:218px}
+/* bottom build bar */
+#bar{
+  left:50%;
+  transform:translateX(-50%);
+  bottom:calc(12px + env(safe-area-inset-bottom));
+  padding:8px;
+  display:flex;
+  gap:6px;
+  align-items:stretch;
+  max-width:calc(100vw - 24px);
+}
+.t{
+  width:74px;
+  min-height:82px;
+  height:82px;
+  background:var(--w2);
+  border:2px solid var(--lo);
+  box-shadow:inset 2px 2px 0 var(--hi);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-end;
+  padding:4px 2px 6px;
+  font:600 13px/1.1 "Public Sans",sans-serif;
+  text-align:center;
+  flex-shrink:0;
+}
+.t canvas{width:48px;height:48px;margin-bottom:2px}
+.t.on{
+  background:var(--go);
+  color:#231a08;
+  box-shadow:inset 2px 2px 0 #ffd35c;
+}
+.gap{width:3px;background:var(--lo);margin:0 2px;flex-shrink:0}
+/* tool card */
+#card{
+  left:calc(12px + env(safe-area-inset-left));
+  bottom:calc(114px + env(safe-area-inset-bottom));
+  width:316px;
+  max-width:calc(100vw - 24px);
+  max-height:calc(100dvh - 200px);
+  overflow-y:auto;
+  padding:14px 16px;
+  z-index:15;
+}
+#card[hidden]{display:none}
+#card h2{font:700 20px/1.15 "Public Sans",sans-serif;margin-bottom:4px}
+#card .sub{font-size:13px;color:var(--dim);font-weight:400;margin-bottom:10px;line-height:1.35}
+#card dl{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:5px 10px;
+  margin:9px 0 10px;
+  font-size:14px;
+}
+#card dt{color:var(--dim);font-weight:400}
+#card dd{font-weight:700;text-align:right;white-space:nowrap}
+#card dd.up{color:var(--up)}
+#card dd.bad{color:var(--bad)}
+.est{font-size:13px;color:var(--dim);font-weight:400;margin:4px 0 10px;line-height:1.35}
+.sz{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:10px}
+.sz .k{min-width:0;padding:0 4px;font-size:14px}
+.acts{display:flex;gap:8px;margin-top:10px}
+.acts .k{flex:1}
+.slider-row{margin:10px 0}
+.slider-row label{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+.slider-row input[type=range]{
+  width:100%;
+  height:44px;
+  accent-color:var(--go);
+  cursor:pointer;
+}
+.rm-list{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.rm-list li{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  background:var(--w2);
+  border:2px solid var(--lo);
+  padding:6px 8px;
+  font-size:13px;
+  font-weight:400;
+}
+.rm-list .k{flex-shrink:0;padding:0 10px;font-size:13px}
+/* footer note */
+#foot{
+  position:fixed;
+  z-index:9;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:calc(114px + env(safe-area-inset-bottom));
+  font-size:13px;
+  background:rgba(26,18,12,.88);
+  padding:5px 10px;
+  font-weight:400;
+  white-space:nowrap;
+}
+/* map signs */
+.s{
+  position:fixed;
+  transform:translate(-50%,-100%);
+  white-space:nowrap;
+  font:600 13px/1 "Public Sans",sans-serif;
+  background:var(--lo);
+  color:var(--ink);
+  padding:5px 7px;
+  border:2px solid #000;
+  pointer-events:auto;
+  cursor:pointer;
+}
+.s:after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:100%;
+  width:2px;
+  height:14px;
+  background:#1a120c;
+  pointer-events:none;
+}
+.s.court,.s.city,.s.county{background:#f4e7c8;color:#231a08;border-color:#231a08}
+.s.big{font:700 15px/1 "Public Sans",sans-serif;padding:6px 9px}
+.s.park{background:#2f4a2a;border-color:#16240f}
+.s.school,.s.station{background:#6d2f23;border-color:#2b100a}
+.s.health{background:#2c4d66;border-color:#132533}
+.s.hood{
+  transform:translate(-50%,-50%);
+  font:500 13px/1 "Public Sans",sans-serif;
+  background:rgba(38,30,22,.72);
+  color:#e2d5b8;
+  padding:3px 6px;
+  border:1px solid rgba(26,18,12,.55);
+  pointer-events:none;
+  cursor:default;
+}
+.s.hood:after{display:none}
+.s.biz{
+  font:400 13px/1 "Public Sans",sans-serif;
+  letter-spacing:-0.01em;
+  background:rgba(36,26,18,.78);
+  color:#eee2c8;
+  padding:2px 5px;
+  border:1px solid rgba(26,18,12,.75);
+  max-width:136px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.s.biz:after{height:5px;width:1px;opacity:.75}
+#signs .ctitle{
+  position:fixed;
+  white-space:nowrap;
+  font:700 18px/1 "Public Sans",sans-serif;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  color:rgba(247,241,223,.86);
+  text-shadow:0 1px 2px rgba(26,22,16,.55);
+  pointer-events:none;
+}
+@media(max-width:700px){
+  #signs .ctitle{font-size:15px}
+}
+#signs .r,#signs .w{
+  position:fixed;
+  transform:translate(-50%,-50%);
+  white-space:nowrap;
+  font:700 13px/1 "Public Sans",sans-serif;
+  color:#f8f6ef;
+  text-shadow:-1px -1px 0 rgba(28,28,28,.88),1px -1px 0 rgba(28,28,28,.88),-1px 1px 0 rgba(28,28,28,.88),1px 1px 0 rgba(28,28,28,.88),0 2px 0 rgba(28,28,28,.75);
+  pointer-events:none;
+}
+#signs .w{color:#d2f5fa}
+/* modals (menu & end) */
+.modal-bg{
+  position:fixed;
+  inset:0;
+  z-index:30;
+  background:rgba(16,11,7,.72);
+  display:grid;
+  place-items:center;
+  padding:12px;
+}
+.modal-bg[hidden]{display:none}
+.modal{
+  position:relative;
+  width:min(620px,calc(100vw - 24px));
+  max-height:calc(100dvh - 24px);
+  overflow-y:auto;
+  padding:18px 20px;
+}
+.modal h2{font:700 22px/1.2 "Public Sans",sans-serif;margin-bottom:10px}
+.modal h3{font:700 16px/1.2 "Public Sans",sans-serif;margin:14px 0 6px;color:var(--go)}
+.modal p,.modal li{font-size:14px;font-weight:400;line-height:1.45;color:var(--ink)}
+.modal ol,.modal ul{padding-left:20px;display:grid;gap:4px}
+.modal .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.modal .row .k{flex:1 1 auto}
+.end-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin:12px 0;
+}
+.end-box{
+  background:var(--w2);
+  border:2px solid var(--lo);
+  padding:12px;
+}
+.end-box h3{margin:0 0 8px}
+.end-box table{width:100%;border-collapse:collapse;font-size:13px}
+.end-box th,.end-box td{padding:5px 4px;border-bottom:1px solid var(--lo);text-align:left}
+.end-box th{color:var(--dim);font-weight:600}
+.end-box td.r,.end-box th.r{text-align:right;white-space:nowrap}
+.end-box td.bad{color:var(--bad);font-weight:700}
+/* learning side: info card, tax bill, lessons, active lesson, welcome */
+.panel-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:8px;
+}
+.panel-head h2{margin:0;font:700 20px/1.2 "Public Sans",sans-serif}
+.panel-close{flex-shrink:0;padding:0 12px;font-size:13px}
+#info{
+  left:calc(12px + env(safe-area-inset-left));
+  bottom:calc(114px + env(safe-area-inset-bottom));
+  width:360px;
+  max-width:calc(100vw - 24px);
+  max-height:calc(100dvh - 190px);
+  overflow-y:auto;
+  padding:14px 16px;
+  z-index:20;
+}
+#info[hidden],#lesson[hidden],#welcome[hidden]{display:none}
+.info-dl{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:5px 12px;
+  margin:6px 0 10px;
+  font-size:14px;
+}
+.info-dl dt{color:var(--dim);font-weight:400;white-space:nowrap}
+.info-dl dd{font-weight:600;margin:0}
+.info-say{font-size:14px;font-weight:400;line-height:1.4;margin:6px 0 10px}
+.info-lines{
+  list-style:none;
+  padding:0;
+  margin:8px 0;
+  display:grid;
+  gap:8px;
+}
+.info-lines li{
+  background:var(--w2);
+  border:2px solid var(--lo);
+  padding:8px 10px;
+  display:grid;
+  gap:6px;
+}
+.info-line-amt{font-size:14px;font-weight:700}
+.info-line-note{font-size:13px;font-weight:400;color:var(--dim);line-height:1.35}
+.info-src,.bill-src{justify-self:start;padding:0 12px;font-size:13px}
+.info-foot{margin-top:8px;margin-bottom:0}
+
+/* welcome card */
+#welcome{
+  left:calc(12px + env(safe-area-inset-left));
+  bottom:calc(114px + env(safe-area-inset-bottom));
+  width:324px;
+  max-width:calc(100vw - 24px);
+  padding:14px 16px;
+  z-index:18;
+}
+#welcome h2{font:700 18px/1.2 "Public Sans",sans-serif;margin-bottom:6px}
+#welcome .sub{font-size:14px;color:var(--dim);font-weight:400;line-height:1.35;margin-bottom:10px}
+
+/* active lesson floating panel (never covers #card) */
+#lesson{
+  right:calc(92px + env(safe-area-inset-right));
+  top:calc(74px + env(safe-area-inset-top));
+  width:320px;
+  max-width:calc(100vw - 110px);
+  max-height:calc(100dvh - 190px);
+  overflow-y:auto;
+  padding:12px 14px;
+  z-index:17;
+}
+.lesson-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:6px;
+}
+.lesson-head strong{font:700 15px/1.2 "Public Sans",sans-serif;color:var(--go)}
+.lesson-step{font-size:13px;color:var(--dim);white-space:nowrap;font-weight:600}
+.lesson-say{font-size:14px;font-weight:400;line-height:1.4;margin-bottom:8px}
+.lesson-nums{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:4px 10px;
+  margin:6px 0 8px;
+  font-size:13px;
+  background:var(--w2);
+  border:2px solid var(--lo);
+  padding:8px 10px;
+}
+.lesson-nums dt{color:var(--dim);font-weight:400}
+.lesson-nums dd{font-weight:700;text-align:right;white-space:nowrap}
+.lesson-unk-h{font:700 13px/1.2 "Public Sans",sans-serif;color:var(--go);margin:6px 0 3px}
+.lesson-unk{font-size:13px;font-weight:400;line-height:1.35;color:var(--dim);margin-bottom:8px}
+.lesson-end-acts{flex-wrap:wrap}
+.lesson-end-acts .k{flex:1 1 auto;padding:0 12px}
+
+/* tax bill modal */
+.bill-switch{width:100%;justify-content:center;margin-bottom:10px}
+.bill-total{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  background:var(--w2);
+  border:2px solid var(--lo);
+  padding:10px 12px;
+  margin-bottom:10px;
+  font-size:15px;
+}
+.bill-total strong{font:700 24px/1 "Public Sans",sans-serif;color:var(--go)}
+.bill-box{
+  background:var(--w2);
+  border:2px solid var(--lo);
+  padding:10px 12px;
+  margin-bottom:10px;
+  display:grid;
+  gap:8px;
+}
+.bill-row{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:8px;
+  font-size:15px;
+}
+.bill-parts{
+  list-style:none;
+  padding:0;
+  margin:2px 0;
+  display:grid;
+  gap:7px;
+}
+.bill-part-row{
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  font-size:13px;
+  font-weight:400;
+  margin-bottom:3px;
+}
+.bill-part-row strong{font-weight:700;white-space:nowrap}
+.bill-bar{
+  height:8px;
+  background:var(--lo);
+  border:1px solid #000;
+}
+.bill-bar-fill{
+  display:block;
+  height:100%;
+  background:var(--go);
+}
+.bill-note{margin-top:4px;margin-bottom:0}
+
+/* lessons list modal */
+.lessons-list{
+  display:grid;
+  gap:8px;
+  margin-top:8px;
+}
+.lesson-item{
+  width:100%;
+  height:auto;
+  min-height:48px;
+  padding:10px 12px;
+  display:grid;
+  justify-items:start;
+  text-align:left;
+  gap:4px;
+  white-space:normal;
+}
+.lesson-item-title{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+  gap:8px;
+  font-size:15px;
+}
+.lesson-item-idea{
+  font-size:13px;
+  font-weight:400;
+  color:var(--dim);
+  line-height:1.35;
+}
+.lesson-done{
+  font-size:13px;
+  font-weight:700;
+  color:#231a08;
+  background:var(--up);
+  padding:1px 7px;
+  border:1px solid var(--lo);
+  flex-shrink:0;
+}
+
+/* compact desktop / 1280x720 layout */
+@media(max-width:1380px) and (min-width:701px){
+  #top{
+    padding:env(safe-area-inset-top) calc(8px + env(safe-area-inset-right)) 0 calc(8px + env(safe-area-inset-left));
+    gap:3px;
+  }
+  #year{gap:5px;padding-right:6px}
+  #year b{font-size:24px}
+  .gov{margin-right:2px;padding:0 2px 0 0}
+  .gov h3{padding:0 8px;font-size:15px}
+  .n{padding:0 7px}
+  .n b{font-size:15px}
+  #speed{gap:3px}
+  #speed .k{padding:0 8px}
+  #side{padding:5px;gap:4px}
+  #zone-key{top:calc(294px + env(safe-area-inset-top));padding:7px 9px}
+  #mini{padding:6px}
+  #mini canvas{width:146px;height:181px}
+  #bar{padding:6px;gap:4px}
+  .t{width:66px;min-height:76px;height:76px;padding:3px 2px 5px}
+  .t canvas{width:42px;height:42px}
+  #foot{bottom:calc(104px + env(safe-area-inset-bottom))}
+  #card,#info,#welcome{bottom:calc(104px + env(safe-area-inset-bottom))}
+}
+/* phone layout */
+@media(max-width:700px){
+  #top{
+    height:auto;
+    min-height:102px;
+    flex-wrap:wrap;
+    padding:calc(4px + env(safe-area-inset-top)) 8px 6px;
+    gap:4px;
+    align-content:space-between;
+  }
+  #year{
+    flex-direction:column;
+    gap:1px;
+    padding-right:4px;
+  }
+  #year b{font-size:21px}
+  #year span{font-size:13px}
+  #speed{order:1;gap:3px}
+  #speed .k{min-width:44px;padding:0 7px;font-size:13px}
+  #next .long-lbl{display:none}
+  #br{display:block;flex-basis:100%;height:0;order:2}
+  .gov{
+    order:3;
+    flex:1 1 48%;
+    margin:0;
+    min-height:44px;
+    height:44px;
+  }
+  .gov h3{padding:0 7px;font-size:14px}
+  .gov h3 small,.gov .n small{display:none}
+  .gov .n:nth-of-type(n+2){display:none}
+  .gov .n{padding:0 6px;height:auto}
+  .gov .n b{font-size:15px}
+  .gov .n i{display:none}
+  #msg{
+    left:8px;
+    top:calc(108px + env(safe-area-inset-top));
+    right:78px;
+    max-width:none;
+    padding:6px 9px;
+    font-size:13px;
+    line-height:1.25;
+  }
+  body.lesson-on #msg,body.lesson-on #learnbar{display:none}
+  #learnbar{
+    left:8px;
+    top:calc(168px + env(safe-area-inset-top));
+    flex-direction:column;
+    padding:4px;
+    gap:4px;
+  }
+  #learnbar .k{width:62px;padding:0 4px}
+  #side{
+    top:calc(108px + env(safe-area-inset-top));
+    right:8px;
+    padding:4px;
+  }
+  #zone-key{
+    right:8px;
+    top:calc(332px + env(safe-area-inset-top));
+    padding:6px 8px;
+  }
+  #bar{
+    left:0;
+    right:0;
+    bottom:0;
+    transform:none;
+    max-width:none;
+    overflow-x:auto;
+    padding:7px 7px calc(7px + env(safe-area-inset-bottom));
+    border-width:3px 0 0;
+  }
+  .t{flex:0 0 76px;width:76px;min-height:76px;height:76px;font-size:13px}
+  .t canvas{width:44px;height:44px}
+  #mini{
+    bottom:calc(100px + env(safe-area-inset-bottom));
+    right:8px;
+    padding:5px;
+  }
+  #mini canvas{width:76px;height:94px}
+  #card{
+    left:8px;
+    right:96px;
+    width:auto;
+    bottom:calc(100px + env(safe-area-inset-bottom));
+    max-height:calc(100dvh - 220px);
+    padding:10px 12px;
+  }
+  #info{
+    left:8px;
+    right:8px;
+    width:auto;
+    bottom:calc(100px + env(safe-area-inset-bottom));
+    max-height:calc(100dvh - 220px);
+    padding:12px 13px;
+  }
+  #welcome{
+    left:8px;
+    right:96px;
+    width:auto;
+    bottom:calc(100px + env(safe-area-inset-bottom));
+    padding:10px 12px;
+  }
+  #welcome .acts{flex-wrap:wrap}
+  #lesson{
+    left:8px;
+    right:86px;
+    top:calc(108px + env(safe-area-inset-top));
+    width:auto;
+    max-width:none;
+    max-height:calc(100dvh - 300px);
+    padding:10px 11px;
+  }
+  #bill.modal{padding:12px 14px}
+  #bill .slider-row{margin:6px 0}
+  #bill .bill-switch{margin-bottom:8px}
+  #bill .bill-total{padding:8px 10px;margin-bottom:8px}
+  #bill .bill-box{padding:8px 10px;gap:6px;margin-bottom:8px}
+  #bill .bill-parts{gap:5px}
+  #card h2{font-size:18px}
+  #card dl{margin:6px 0 8px;font-size:13px}
+  #foot{display:none}
+  .end-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="town" aria-label="Map of Manchester and Coffee County"></canvas></div>
+<div id="signs" aria-label="Map places"></div>
+
+<header class="p" id="top">
+  <div id="year"><b>2027</b><span>Year 1 of 20</span></div>
+  <button type="button" class="gov on" id="gov-city" aria-pressed="true"></button>
+  <button type="button" class="gov" id="gov-county" aria-pressed="false"></button>
+  <div id="speed">
+    <button type="button" class="k icon-btn on" id="pause" aria-label="Pause" aria-pressed="true"><canvas data-i="pause" width="16" height="16" aria-hidden="true"></canvas></button>
+    <button type="button" class="k icon-btn" id="play" aria-label="Play" aria-pressed="false"><canvas data-i="play" width="16" height="16" aria-hidden="true"></canvas></button>
+    <button type="button" class="k icon-btn" id="fast" aria-label="Fast" aria-pressed="false"><canvas data-i="fast" width="16" height="16" aria-hidden="true"></canvas></button>
+    <button type="button" class="k" id="next" aria-label="Next year">Next<span class="long-lbl"> year</span></button>
+    <button type="button" class="k" id="menu" aria-label="Menu" aria-expanded="false">Menu</button>
+  </div>
+  <div id="br" class="ph"></div>
+</header>
+
+<div class="p" id="msg" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="p" id="learnbar">
+  <button type="button" class="k" id="taxbill" aria-label="My tax bill" aria-expanded="false">Tax bill</button>
+  <button type="button" class="k" id="learn" aria-label="Lessons" aria-expanded="false">Lessons</button>
+</div>
+
+<div class="p" id="side">
+  <button type="button" class="k" id="closer" aria-label="Closer">+</button>
+  <button type="button" class="k" id="farther" aria-label="Farther">-</button>
+  <button type="button" class="k" id="zones" aria-label="Zones" aria-pressed="false">Zones</button>
+  <div id="north" aria-hidden="true" title="North">
+    <span>N</span>
+    <svg id="north-svg" viewBox="0 0 24 24">
+      <g id="north-arrow" transform="rotate(45 12 12)">
+        <polygon points="12,1 18,14 12,11 6,14" fill="#f2a900" stroke="#1a120c" stroke-width="1.5"/>
+        <polygon points="12,23 16,14 12,11 8,14" fill="#c9b48e" stroke="#1a120c" stroke-width="1.2"/>
+      </g>
+    </svg>
+  </div>
+</div>
+<div class="p" id="zone-key" hidden aria-label="Zoning key"></div>
+
+<section class="p" id="card" hidden aria-live="polite"></section>
+<section class="p" id="info" hidden role="dialog" aria-labelledby="info-title"></section>
+<section class="p" id="lesson" hidden aria-live="polite" aria-label="Current lesson"></section>
+<section class="p" id="welcome" hidden aria-labelledby="welcome-title"></section>
+<nav class="p" id="bar" aria-label="Build tools"></nav>
+<div class="p" id="mini" role="region" aria-label="Coffee County mini map"><canvas id="mini-canvas" width="104" height="129"></canvas></div>
+<div id="foot">A game, not a forecast. Built on the real map.</div>
+
+<div class="modal-bg" id="menu-wrap" hidden>
+  <div class="p modal" id="menu-panel" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+    <h2 id="menu-title">Menu</h2>
+    <h3>How to play</h3>
+    <ol>
+      <li>Pick Manchester or Coffee County at the top to run that side.</li>
+      <li>Choose a tool at the bottom, tap a field on the map, and allow it.</li>
+      <li>Press Play, Fast, or Next year to move through 20 years.</li>
+      <li>Watch savings, tax bills, and school or station room for both sides.</li>
+    </ol>
+    <div class="row">
+      <button type="button" class="k" id="undo">Undo last year</button>
+      <button type="button" class="k" id="restart">Start over</button>
+    </div>
+    <h3>Which guesses</h3>
+    <div class="row" id="case-row">
+      <button type="button" class="k" data-case="low" aria-pressed="false">Low</button>
+      <button type="button" class="k on" data-case="mid" aria-pressed="true">Middle</button>
+      <button type="button" class="k" data-case="high" aria-pressed="false">High</button>
+    </div>
+    <h3>Where the numbers come from</h3>
+    <ul id="sources-list"></ul>
+    <p class="est" style="margin-top:10px">Coffee County savings show all funds together. School money can't pay for roads or police.</p>
+    <p class="est">A game, not a forecast. Fields don't follow property lines.</p>
+    <div class="row">
+      <a class="k" href="play.html">Leave game</a>
+      <button type="button" class="k primary" id="menu-close">Back to map</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="end-wrap" hidden>
+  <div class="p modal" id="end" role="dialog" aria-modal="true" aria-labelledby="end-title"></div>
+</div>
+
+<div class="modal-bg" id="bill-wrap" hidden>
+  <div class="p modal" id="bill" role="dialog" aria-modal="true" aria-labelledby="bill-title"></div>
+</div>
+
+<div class="modal-bg" id="lessons-wrap" hidden>
+  <div class="p modal" id="lessons" role="dialog" aria-modal="true" aria-labelledby="lessons-title"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script type="module" src="./game.js"></script>
+</body>
+</html>

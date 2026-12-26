@@ -1,0 +1,415 @@
+{
+ "note": "Figures: Manchester budget (Ordinance 1779 and 1786) and Coffee County budget, July 2026 to June 2027.",
+ "cards": {
+  "courthouse": {
+   "who": "Coffee County",
+   "pays": "County taxes and fees",
+   "say": "The county mayor, commission and offices serve everyone in the county, in town or out.",
+   "lines": [
+    {
+     "label": "County offices",
+     "amount": 5469738,
+     "note": "Mayor, commission, clerk, trustee, assessor, elections, codes and the buildings they use.",
+     "gov": "Coffee County",
+     "source": "../records/county/budget/2026-06-23-budget-2027.html"
+    },
+    {
+     "label": "Courts and probation",
+     "amount": 3958166,
+     "note": "",
+     "gov": "Coffee County",
+     "source": "../records/county/budget/2026-06-23-budget-2027.html"
+    }
+   ]
+  },
+  "cityhall": {
+   "who": "City of Manchester",
+   "pays": "City taxes and fees",
+   "say": "The mayor and board of aldermen run town services.",
+   "lines": [
+    {
+     "label": "General government",
+     "amount": 8653276,
+     "note": "City Hall. It also holds money passed on to schools, recreation and debt.",
+     "gov": "Manchester",
+     "source": "../records/city/city-of-manchester/2026-06-30-budget-ed73ec12.html"
+    }
+   ]
+  },
+  "police": {
+   "who": "City of Manchester",
+   "pays": "City taxes",
+   "say": "Police work inside the city. Outside it, the county sheriff does.",
+   "lines": [
+    {
+     "label": "Police and fire",
+     "amount": 7957298,
+     "note": "",
+     "gov": "Manchester",
+     "source": "../records/city/city-of-manchester/2026-06-30-budget-ed73ec12.html"
+    },
+    {
+     "label": "Sheriff’s Department",
+     "amount": 5890770,
+     "note": "Patrol and investigations. The jail is on its own line.",
+     "gov": "Coffee County",
+     "source": "../records/county/budget/2026-06-23-budget-2027.html"
+    }
+   ]
+  },
+  "fire": {
+   "who": "City of Manchester",
+   "pays": "City taxes",
+   "say": "City fire stations cover the town. Rural fire departments cover the county.",
+   "lines": [
+    {
+     "label": "Police and fire",
+     "amount": 7957298,
+     "note": "",
+     "gov": "Manchester",
+     "source": "../records/city/city-of-manchester/2026-06-30-budget-ed73ec12.html"
+    },
+    {
+     "label": "Fire, rescue and 911",
+     "amount": 2567624,
+     "note": "Rural fire departments, 911, emergency management, rescue squad and the medical examiner.",
+     "gov": "Coffee County",
+     "source": "../records/county/budget/2026-06-23-budget-2027.html"
+    }
+   ]
+  },
+  "cityschool": {
+   "who": "Manchester City Schools",
+   "pays": "State, county property tax, and city money",
+   "say": "City schools teach the younger grades. High school students go to county high schools.",
+   "lines": [
+    {
+     "label": "Schools",
+     "amount": 22604264,
+     "note": "City schools, paid by the state, the county and the city together.",
+     "gov": "Manchester",
+     "source": "../records/city/city-of-manchester/2026-06-30-budget-ed73ec12.html"
+    }
+   ]
+  },
+  "countyschool": {
+   "who": "Coffee County Schools",
+   "pays": "State money and county taxes",
+   "say": "County schools include the high schools city students move on to.",
+   "lines": [
+    {
+     "label": "Schools",
+     "amount": 58419011,
+     "note": "The county school system, buildings aside. The state pays much of it.",
+     "gov": "Coffee County",
+     "source": "../records/county/budget/2026-06-23-budget-2027.html"
+    }
+   ]
+  },
+  "park": {
+   "who": "City of Manchester",
+   "pays": "City taxes and fees",
+   "say": "Town parks are kept by the city.",
+   "lines": [
+    {
+     "label": "Parks and recreation",
+     "amount": 2541000,
+     "note": "",
+     "gov": "Manchester",
+     "source": "../records/city/city-of-manchester/2026-06-30-budget-ed73ec12.html"
+    }
+   ]
+  },
+  "statepark": {
+   "who": "State of Tennessee",
+   "pays": "State money",
+   "say": "Old Stone Fort is a state park. The city and county do not run it.",
+   "lines": []
+  },
+  "library": {
+   "who": "Public library",
+   "pays": "Mostly county taxes",
+   "say": "The county helps pay for the libraries in Manchester and Tullahoma.",
+   "lines": [
+    {
+     "label": "Libraries",
+     "amount": 1620140,
+     "note": "Manchester and Tullahoma.",
+     "gov": "Coffee County",
+     "source": "../records/county/budget/2026-06-23-budget-2027.html"
+    }
+   ]
+  },
+  "hospital": {
+   "who": "A private hospital",
+   "pays": "Patients and insurance",
+   "say": "It is not a city or county department.",
+   "lines": []
+  },
+  "ambulance": {
+   "who": "Coffee County",
+   "pays": "Patient bills and part of the county property tax",
+   "say": "One ambulance service covers the whole county.",
+   "lines": [
+    {
+     "label": "Ambulances",
+     "amount": 4430996,
+     "note": "Paid by patient bills and part of the property tax.",
+     "gov": "Coffee County",
+     "source": "../records/county/budget/2026-06-23-budget-2027.html"
+    }
+   ]
+  },
+  "citystreet": {
+   "who": "City of Manchester",
+   "pays": "City money and state fuel tax",
+   "say": "The city paves and plows its own streets.",
+   "lines": [
+    {
+     "label": "Streets and public works",
+     "amount": 4420136,
+     "note": "",
+     "gov": "Manchester",
+     "source": "../records/city/city-of-manchester/2026-06-30-budget-ed73ec12.html"
+    }
+   ]
+  },
+  "highway": {
+   "who": "State of Tennessee",
+   "pays": "State and federal fuel taxes",
+   "say": "Numbered highways and I-24 belong to the state. Local budgets do not decide them.",
+   "lines": []
+  },
+  "countyroad": {
+   "who": "Coffee County Highway Department",
+   "pays": "Mostly state money",
+   "say": "Roads outside the city that are not state highways.",
+   "lines": [
+    {
+     "label": "Roads and bridges",
+     "amount": 4914166,
+     "note": "Paid mostly by the state, not by property tax.",
+     "gov": "Coffee County",
+     "source": "../records/county/budget/2026-06-23-budget-2027.html"
+    }
+   ]
+  },
+  "river": {
+   "who": "No single local office",
+   "pays": "State and federal agencies set water rules",
+   "say": "The city takes care of drainage and sewer near it.",
+   "lines": [
+    {
+     "label": "Water and sewer",
+     "amount": 10116680,
+     "note": "Paid by water and sewer bills, not by taxes.",
+     "gov": "Manchester",
+     "source": "../records/city/city-of-manchester/2026-06-30-budget-ed73ec12.html"
+    }
+   ]
+  },
+  "church": {
+   "who": "A church or religious group",
+   "pays": "Its members",
+   "say": "Property used for worship is generally exempt from property tax.",
+   "lines": []
+  },
+  "publicplace": {
+   "who": "A public, nonprofit or shared building",
+   "pays": "Not checked",
+   "say": "This may not be a business, and it may not pay property tax. We have not checked this one.",
+   "lines": []
+  },
+  "house": {
+   "who": "A private home",
+   "pays": "Its owner pays property tax",
+   "say": "A home is taxed on 25% of its appraised value. Its people use streets, police, fire and, often, schools.",
+   "lines": []
+  },
+  "business": {
+   "who": "A private business",
+   "pays": "Its owner pays property tax and collects sales tax",
+   "say": "A business building is taxed on 40% of its value, more than a home. It uses roads and police, and no school seats.",
+   "lines": []
+  }
+ },
+ "bill": {
+  "assessed": 0.25,
+  "start": 250000,
+  "low": 50000,
+  "high": 600000,
+  "city": {
+   "rate": 1.0707,
+   "source": "../records/city/city-of-manchester/undated-ordinance-3581e817.html",
+   "note": "Goes into the city general fund with sales tax and other money. It is not set aside by department."
+  },
+  "county": {
+   "rate": 1.4749,
+   "outside": 1.6283,
+   "source": "../records/county/budget/2026-06-23-budget-2027.html",
+   "parts": [
+    [
+     "County schools and both city school systems",
+     0.82
+    ],
+    [
+     "County general services",
+     0.5842
+    ],
+    [
+     "School building debt",
+     0.036
+    ],
+    [
+     "Ambulances",
+     0.0297
+    ],
+    [
+     "County debt",
+     0.005
+    ]
+   ],
+   "outsideNote": "Outside the city you pay no city tax. The county rate is higher there: it adds trash service and a rural debt charge."
+  },
+  "note": "Homes are taxed on 25% of appraised value. This leaves out exemptions, tax relief, fees and sales tax. Your own bill may differ. Nothing you pick here is saved or sent."
+ },
+ "lessons": [
+  {
+   "id": "money",
+   "title": "Where your money goes",
+   "idea": "Property tax is one of several kinds of money, and city and county each send their own share.",
+   "steps": [
+    {
+     "say": "Open your tax bill.",
+     "wait": "open:bill"
+    },
+    {
+     "say": "Slide the home value and watch both parts change.",
+     "wait": "bill:change"
+    },
+    {
+     "say": "Notice how much of the county part is schools.",
+     "wait": "next"
+    }
+   ],
+   "unknown": "What other fees you pay, such as water and trash.",
+   "link": "../records/county/budget/2026-06-23-budget-2027.html",
+   "linkLabel": "County budget"
+  },
+  {
+   "id": "who",
+   "title": "City or county: who fixes it?",
+   "idea": "Two governments share the same streets. Knowing which one saves a phone call.",
+   "steps": [
+    {
+     "say": "Tap the court house.",
+     "wait": "tap:courthouse"
+    },
+    {
+     "say": "Tap a park.",
+     "wait": "tap:park"
+    },
+    {
+     "say": "Tap a school.",
+     "wait": "tap:school"
+    }
+   ],
+   "unknown": "Some roads are the state’s, even in the middle of town.",
+   "link": "../records/city/city-of-manchester/2026-06-30-budget-ed73ec12.html",
+   "linkLabel": "City budget"
+  },
+  {
+   "id": "homes",
+   "title": "Homes: what they bring and what they cost",
+   "idea": "New homes bring taxes and also people who need services.",
+   "steps": [
+    {
+     "say": "Pick Homes and tap a farm field. Read both numbers.",
+     "wait": "place:homes"
+    },
+    {
+     "say": "Allow it, then run five years.",
+     "wait": "years:5"
+    },
+    {
+     "say": "Look at the tax money, the people and the schools.",
+     "wait": "next"
+    }
+   ],
+   "unknown": "The real cost of each new resident. We use an estimate.",
+   "link": "../records/city/city-of-manchester/2026-06-30-budget-ed73ec12.html",
+   "linkLabel": "City budget"
+  },
+  {
+   "id": "shops",
+   "title": "Shops and sales tax",
+   "idea": "Shops bring sales tax. Only some of it is new money; some moves from other shops.",
+   "steps": [
+    {
+     "say": "Pick Shops and tap a farm field. Compare with homes.",
+     "wait": "place:shops"
+    },
+    {
+     "say": "Allow it, then run five years.",
+     "wait": "years:5"
+    },
+    {
+     "say": "Ask who shops there now, and where they shopped before.",
+     "wait": "next"
+    }
+   ],
+   "unknown": "How much a new store would really add here.",
+   "link": "../records/city/city-of-manchester/2026-06-30-budget-ed73ec12.html",
+   "linkLabel": "City budget"
+  },
+  {
+   "id": "schools",
+   "title": "When schools fill up",
+   "idea": "A new school costs money to build and money every year to run.",
+   "steps": [
+    {
+     "say": "Allow a large block of homes.",
+     "wait": "place:homes"
+    },
+    {
+     "say": "Run ten years and watch the school line at the top.",
+     "wait": "years:10"
+    },
+    {
+     "say": "Try building a school, and watch savings.",
+     "wait": "place:school"
+    }
+   ],
+   "unknown": "How many open seats each school has today.",
+   "link": "../records/county/budget/2026-06-23-budget-2027.html",
+   "linkLabel": "County budget"
+  },
+  {
+   "id": "gap",
+   "title": "Close the county’s gap",
+   "idea": "This year the county plans to spend $4.9 million more than it takes in, using savings.",
+   "steps": [
+    {
+     "say": "Go to Coffee County.",
+     "wait": "gov:county"
+    },
+    {
+     "say": "Open Taxes and try a new rate.",
+     "wait": "tax:county"
+    },
+    {
+     "say": "Run five years and watch savings and the home tax bill.",
+     "wait": "years:5"
+    }
+   ],
+   "unknown": "How much of the gap repeats every year. Some of it is one-time spending.",
+   "link": "../records/county/budget/2026-06-23-budget-2027.html",
+   "linkLabel": "County budget"
+  }
+ ],
+ "advisors": {
+  "money": "Money",
+  "schools": "Schools",
+  "planning": "Planning"
+ }
+}
