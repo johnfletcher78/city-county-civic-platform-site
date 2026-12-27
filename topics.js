@@ -4,9 +4,11 @@
 "use strict";
 
 const CSS=`
-.tp-btn{display:inline-flex;align-items:center;min-height:36px;padding:4px 11px;margin:6px 0 0;border:1px solid var(--line);border-radius:var(--r);background:none;color:var(--ink);font:600 14px/1.2 inherit;cursor:pointer;vertical-align:middle}
-.tp-btn:hover{border-color:var(--ink);color:var(--hov)}
-td .tp-btn{margin:4px 0 0 8px}
+.tp-btn{display:inline-flex;align-items:center;min-height:44px;margin:0;padding:0;border:0;background:none;color:var(--ink);font:600 15px/1.2 "Public Sans","Helvetica Neue",sans-serif;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;cursor:pointer;vertical-align:baseline}
+.tp-btn:hover{color:var(--hov)}
+a:has(+.tp-btn){margin-right:22px}
+td .tp-btn{margin-left:14px}
+span.m+.tp-btn{display:flex}
 .tp-dlg{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.48);display:grid;place-items:center;padding:20px}
 .tp-box{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:var(--r);max-width:520px;width:100%;max-height:85vh;overflow:auto;padding:24px}
 .tp-box h3{margin:0 0 10px;font-size:21px;line-height:1.2}

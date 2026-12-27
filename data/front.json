@@ -1,0 +1,261 @@
+{
+ "checked": "2026-12-26",
+ "lead": {
+  "story": "rye",
+  "video": "9KMK2dhIlgo",
+  "sec": 417,
+  "img": "rye",
+  "alt": "3D view of Manchester with 861 Rye St. marked in yellow",
+  "caption": "861 Rye St., marked in yellow. From our town map.",
+  "title": "Apartments could be allowed at 861 Rye St.",
+  "dek": "Three parcels would go from single-family homes only to the city's densest housing zone. The planning commission said yes on Dec. 21. No building plan was shown.",
+  "next": "The city board votes twice. You can speak at both meetings."
+ },
+ "open": [
+  {
+   "story": "oak",
+   "img": "oak",
+   "alt": "801 Oakdale St. marked on the town map",
+   "title": "Denser housing proposed at Oakdale and Coffee streets",
+   "sub": "One corner lot would move from medium to high-density housing. It passed its first vote 4-0.",
+   "next": "Second and final vote."
+  },
+  {
+   "story": "ram",
+   "img": "ram",
+   "alt": "South Ramsey Street marked on the town map",
+   "title": "Closing South Ramsey Street at Hillsboro Boulevard",
+   "sub": "It passed its first vote 6-0, then was missing from the Dec. 10 agenda.",
+   "next": "Unknown. No record says why."
+  },
+  {
+   "story": "c1090",
+   "img": "far",
+   "alt": "Manchester and the land around it on the town map",
+   "title": "County weighs ending city building rules outside city limits",
+   "sub": "A new state law lets the county cancel Manchester's and Tullahoma's zoning beyond their borders.",
+   "next": "A county commission vote, if it moves ahead."
+  }
+ ],
+ "decided": [
+  {
+   "story": "park",
+   "n": "$1.14M",
+   "title": "City adds money for the industrial park sewer",
+   "sub": "The bid came in well above the grant.",
+   "date": "Dec. 10",
+   "video": "fKQsc9_vFTk",
+   "sec": 559
+  },
+  {
+   "story": "taser",
+   "n": "$106,140",
+   "title": "Police get 29 new Tasers",
+   "sub": "Five-year contract, no competing bids.",
+   "date": "Dec. 10",
+   "video": "fKQsc9_vFTk",
+   "sec": 692
+  },
+  {
+   "story": "batt",
+   "n": "$150",
+   "title": "Home backup batteries need a permit",
+   "sub": "Installed systems over 1 kWh.",
+   "date": "Dec. 10",
+   "video": "fKQsc9_vFTk",
+   "sec": 794
+  },
+  {
+   "story": "school",
+   "n": "$400,000",
+   "title": "City moves to sell the old school board building",
+   "sub": "A motion to wait failed first.",
+   "date": "Nov. 16",
+   "video": "-YXKBxw2Kro",
+   "sec": 816
+  },
+  {
+   "story": "sartain",
+   "n": "$35,000",
+   "title": "County halves JE Sartain Road water line money",
+   "sub": "It was $72,000.",
+   "date": "Nov. 10",
+   "vote": "16-1"
+  },
+  {
+   "story": "sewer",
+   "n": "$2.49M",
+   "title": "Sewer repairs, a cleaning truck and a camera",
+   "sub": "Three votes in one night.",
+   "date": "Nov. 3",
+   "video": "8Y2qleUqnxY",
+   "sec": 2519
+  }
+ ],
+ "split": [
+  {
+   "vote": "5-1",
+   "title": "232 W Moore St. opened to apartments",
+   "sub": "Anderson voted no. Nov. 3",
+   "story": "moore"
+  },
+  {
+   "vote": "0-5",
+   "title": "Belmont Drive, 16.84 acres, turned down",
+   "sub": "One abstained. Oct. 6",
+   "video": "I_EseNi4xSw",
+   "sec": 3428
+  },
+  {
+   "vote": "0-4",
+   "title": "1409 Oakdale St. turned down",
+   "sub": "Two abstained. Oct. 6",
+   "video": "I_EseNi4xSw",
+   "sec": 3272
+  },
+  {
+   "vote": "1-2",
+   "title": "Waiting on the school building sale",
+   "sub": "The motion failed. Nov. 16",
+   "video": "-YXKBxw2Kro",
+   "sec": 384
+  }
+ ],
+ "clips": [
+  {
+   "video": "9KMK2dhIlgo",
+   "sec": 417,
+   "title": "861 Rye St., from single-family to apartments",
+   "outcome": "Sent on with a yes",
+   "kind": "Agenda"
+  },
+  {
+   "video": "fKQsc9_vFTk",
+   "sec": 559,
+   "title": "$1.14 million more for the industrial park sewer",
+   "outcome": "Passed 4-0",
+   "kind": "Agenda"
+  },
+  {
+   "video": "-YXKBxw2Kro",
+   "sec": 816,
+   "title": "Final vote on selling the old school board building",
+   "outcome": "Passed 4-0",
+   "kind": "Minutes"
+  },
+  {
+   "video": "I_EseNi4xSw",
+   "sec": 3428,
+   "title": "Belmont Drive, 16.84 acres for denser housing",
+   "outcome": "Failed, 5 no and 1 abstaining",
+   "kind": "Minutes"
+  },
+  {
+   "video": "NZddowiO01U",
+   "sec": 1668,
+   "title": "Lower property tax rate, final vote",
+   "outcome": "Passed 6-0",
+   "kind": "Minutes"
+  }
+ ],
+ "meetings": [
+  {
+   "date": "2027-01-05",
+   "weekday": "Tue",
+   "label": "Jan. 5",
+   "title": "City board",
+   "sub": "6:30 p.m., City Hall. Agenda not posted yet.",
+   "href": "place.html#city"
+  },
+  {
+   "date": "2027-01-12",
+   "weekday": "Tue",
+   "label": "Jan. 12",
+   "title": "County Commission",
+   "sub": "Next full meeting. Agenda not posted yet.",
+   "href": "place.html#county"
+  },
+  {
+   "date": "2027-01-19",
+   "weekday": "Tue",
+   "label": "Jan. 19",
+   "title": "City planning commission",
+   "sub": "5:30 p.m.",
+   "href": "place.html#plan"
+  }
+ ],
+ "city": [
+  {
+   "title": "Four lots approved at 2379 Cat Creek Road",
+   "sub": "They still have to place fire hydrants and get a septic sign-off.",
+   "video": "9KMK2dhIlgo",
+   "sec": 226,
+   "meta": "Planning commission, Dec. 21"
+  },
+  {
+   "title": "Sewer plant repair, $113,872",
+   "sub": "Passed 4-0.",
+   "video": "fKQsc9_vFTk",
+   "sec": 739,
+   "meta": "City board, Dec. 10"
+  },
+  {
+   "title": "Interstate Drive builder must put in a sidewalk",
+   "sub": "The request to skip it was turned down.",
+   "video": "9KMK2dhIlgo",
+   "sec": 2081,
+   "meta": "Planning commission, Dec. 21"
+  }
+ ],
+ "county": [
+  {
+   "title": "New ambulance expected in late March",
+   "sub": "The Ambulance Authority was told to look for it around March 28.",
+   "story": "amb",
+   "meta": "Ambulance Authority, Dec. 17"
+  },
+  {
+   "title": "Commission adopts its rules of procedure",
+   "sub": "Passed with 17 yes votes.",
+   "href": "place.html#county",
+   "meta": "County Commission, Nov. 10"
+  },
+  {
+   "title": "Nettles joins the Legislative Committee",
+   "sub": "Fills a seat left by a resignation.",
+   "href": "place.html#county",
+   "meta": "County Commission, Nov. 10"
+  }
+ ],
+ "schools": [
+  {
+   "title": "State compliance report approved",
+   "sub": "Passed 7-0.",
+   "href": "place.html#countyschools",
+   "meta": "County school board, Nov. 9"
+  },
+  {
+   "title": "4-H speech contest set for the high school",
+   "sub": "Jan. 5, if the building is free that day.",
+   "href": "place.html#countyschools",
+   "meta": "County school board, Nov. 9"
+  },
+  {
+   "title": "Bonnaroo gives $10,000 to city schools",
+   "sub": "Announced at the city board meeting.",
+   "video": "fKQsc9_vFTk",
+   "sec": 1012,
+   "meta": "City board, Dec. 10"
+  }
+ ],
+ "agenda_notes": {
+  "2027-01-06 Highway Commission": {
+   "title": "County Highway Commission",
+   "sub": "97 Walker St."
+  },
+  "2027-01-07 Budget & Finance Committee": {
+   "title": "County Budget and Finance",
+   "sub": "5 p.m., 1329 McArthur St."
+  }
+ }
+}

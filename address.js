@@ -45,4 +45,6 @@ function show(p){now=p;const[d,c,s]=p.c,where=TOWN[c],here=(p.n===null?'':p.n+' 
 function tax(){val=+$('v').value.replace(/[^\d.]/g,'')||0;const c=now.c[1],q=val*.25/100,r=A.rate,cr=c==='M'?r.manchester:c==='T'?r.tullahoma:r.rural,ci=c==='M'?q*r.city:0;$('tt').textContent=usd(q*cr+ci);$('tn').textContent=c==='M'?'a year, city and county together':c==='T'?'a year to the county. Tullahoma sends its own bill too.':'a year to the county. You pay no city tax.';
  $('tb').innerHTML=(c==='M'?`<tr><td>City of Manchester, $${r.city} for every $100 taxed</td><td class="r">${usd(ci)}</td></tr>`:'')+`<tr><td>Coffee County, $${cr} for every $100 taxed</td><td class="r">${usd(q*cr)}</td></tr><tr><td colspan="2" class="m">A home is taxed on a quarter of its value: ${usd(val/4)}.</td></tr>`}
 $('af').onsubmit=e=>{e.preventDefault();load.then(()=>A&&go($('ad').value))};
+/* the front page's find box hands the text over here, then forgets it */
+{const f=(()=>{try{return sessionStorage.getItem('mnow-find')}catch{return null}})();if(f){try{sessionStorage.removeItem('mnow-find')}catch{};$('ad').value=f;load.then(()=>{if(A)go(f)})}}
 })();
