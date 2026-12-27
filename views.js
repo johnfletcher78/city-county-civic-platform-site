@@ -82,8 +82,9 @@ function votesList(){const mo=pv.mi?months[pv.mi-1]:null;
  const l=VT.filter(v=>(!mo||(v.d&&v.d.slice(0,7)===mo))&&(!pv.rf||v.r===pv.rf)&&(!pv.dep||(v.dp||[]).includes(pv.dep)));
  l.sort((a,b)=>(b.d||'').localeCompare(a.d||'')||(b.i-a.i));return l}
 function tally(v){return v.vy==null?'':`${v.vy} to ${v.vn}${v.bd&&v.bd.ab.length?`, ${v.bd.ab.length} abstained`:''}`}
+const rec=v=>v.pt&&v.pt!==v.t?`<span class="m rec">Recorded as: ${esc(v.t)}</span>`:'';
 function voteRow(v){const votes=tally(v);
- return `<button class="rc" data-v="${VT.indexOf(v)}"><b>${esc(v.t||'(no title in the file)')}</b><span class="m">${esc(v.b||'')}</span><span class="vt2"><em class="${v.r==='failed'?'no':''}">${esc(resultWord(v))}</em>${votes?`<em>${esc(votes)}</em>`:''}${v.a!=null?`<em>${esc(money(v.a))}</em>`:''}</span></button>`}
+ return `<button class="rc" data-v="${VT.indexOf(v)}"><b>${esc(v.pt||v.t||'(no title in the file)')}</b>${rec(v)}<span class="m">${esc(v.b||'')}</span><span class="vt2"><em class="${v.r==='failed'?'no':''}">${esc(resultWord(v))}</em>${votes?`<em>${esc(votes)}</em>`:''}${v.a!=null?`<em>${esc(money(v.a))}</em>`:''}</span></button>`}
 function renderPassed(){
  const mc=monthCounts(),mx=Math.max(1,...mc);
  const bars=months.map((m,i)=>`<button data-b="${i+1}" aria-label="${esc(fmtMonth(m))}, ${mc[i]} votes"><i class="${pv.mi===i+1?'on':''}" style="height:${Math.max(3,Math.round(mc[i]/mx*100))}%"></i></button>`).join('');
@@ -106,11 +107,11 @@ function passedList(){
  $('plist').innerHTML=h;
 }
 function voteDetail(i){const v=VT[i];if(!v)return;const p=$('pane');
- let h=`<button class="back" data-vp>Back to votes</button><h2>${esc(v.t||'(no title in the file)')}</h2><p class="m">${esc(v.b||'')}, ${esc(resultWord(v))}${v.vy!=null?', '+tally(v):''}${v.a!=null?', '+esc(money(v.a)):''}</p>`;
+ let h=`<button class="back" data-vp>Back to votes</button><h2>${esc(v.pt||v.t||'(no title in the file)')}</h2>${v.pt&&v.pt!==v.t?`<p class="m">Recorded as: ${esc(v.t)}</p>`:''}<p class="m">${esc(v.b||'')}, ${esc(resultWord(v))}${v.vy!=null?', '+tally(v):''}${v.a!=null?', '+esc(money(v.a)):''}</p>`;
  if(v.bd){const b=v.bd,w=[b.no.length?`Voted no: ${b.no.join(', ')}.`:'',b.ab.length?`Abstained: ${b.ab.join(', ')}.`:'',b.gone.length?`Absent: ${b.gone.join(', ')}.`:''].filter(Boolean).join(' ')||'Everyone voted yes.';h+=`<h3>${v.e==='roll call'?'How each member voted':'On the voting board'}</h3><p>${esc(w)}${b.need?` It needed ${b.need} yes votes, more than half of all 18 seats.`.replace(/, more.*/,b.need===10?', more than half of all 18 seats.':', two thirds of all 18 seats.'):''}</p>${b.mins?`<p class="m">The minutes say ${esc(b.mins)}. The board on screen says ${esc(tally(v))}.</p>`:''}`}
  if(v.q)h+=`<h3>From the record</h3><div class="rtext">${esc(v.q)}</div>`;
  if((v.dp||[]).length)h+=`<h3>Departments</h3><div class="vt">${v.dp.map(d=>`<button data-vdep2="${esc(d)}"><span>${esc(C.depName(d))}</span></button>`).join('')}</div>`;
- h+=`<div class="btnrow"><button data-r="${v.i}">Open the full record</button>${v.v?`<a class="back" href="https://www.youtube.com/watch?v=${esc(v.v)}${v.bd?`&t=${v.bd.at}s`:''}" target="_blank" rel="noopener">Watch the meeting</a>`:''}</div><div data-topic="vote:${v.i}" data-title="${esc(v.t||'Vote')}"></div>`;
+ h+=`<div class="btnrow"><button data-r="${v.i}">Open the full record</button>${v.v?`<a class="back" href="https://www.youtube.com/watch?v=${esc(v.v)}${v.bd?`&t=${v.bd.at}s`:''}" target="_blank" rel="noopener">Watch the meeting</a>`:''}</div><div data-topic="vote:${v.i}" data-title="${esc(v.pt||v.t||'Vote')}"></div>`;
  p.innerHTML=h;p.scrollTop=0;
  const r=R.find(x=>x.i===v.i);if(r&&(r.s||[]).length===1){const sp=api.spot&&api.spot(r.s[0]);if(sp&&api.fly)api.fly(sp[0]/10,sp[1]/10)}
 }
