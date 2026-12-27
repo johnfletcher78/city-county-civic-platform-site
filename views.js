@@ -82,7 +82,7 @@ function votesList(){const mo=pv.mi?months[pv.mi-1]:null;
  const l=VT.filter(v=>(!mo||(v.d&&v.d.slice(0,7)===mo))&&(!pv.rf||v.r===pv.rf)&&(!pv.dep||(v.dp||[]).includes(pv.dep)));
  l.sort((a,b)=>(b.d||'').localeCompare(a.d||'')||(b.i-a.i));return l}
 function tally(v){return v.vy==null?'':`${v.vy} to ${v.vn}${v.bd&&v.bd.ab.length?`, ${v.bd.ab.length} abstained`:''}`}
-const rec=v=>v.pt&&v.pt!==v.t?`<span class="m rec">Recorded as: ${esc(v.t)}</span>`:'';
+const rec=v=>v.pt&&v.pt!==v.t?`<span class="m rec" style="display:block">Recorded as: ${esc(v.t)}</span>`:'';
 function voteRow(v){const votes=tally(v);
  return `<button class="rc" data-v="${VT.indexOf(v)}"><b>${esc(v.pt||v.t||'(no title in the file)')}</b>${rec(v)}<span class="m">${esc(v.b||'')}</span><span class="vt2"><em class="${v.r==='failed'?'no':''}">${esc(resultWord(v))}</em>${votes?`<em>${esc(votes)}</em>`:''}${v.a!=null?`<em>${esc(money(v.a))}</em>`:''}</span></button>`}
 function renderPassed(){
